@@ -1,0 +1,16 @@
+# secrets and personal config
+.env
+config.json
+holding_rules.md
+.mcp.json
+.claude/
+# runtime output
+agent/
+briefs/
+live/
+data/
+data_long/
+report_*
+brief_*
+*.log
+__pycache__/
