@@ -19,6 +19,8 @@ jobs:
         run: ruff check --select E9,F63,F7,F82 .
       - name: Unit tests (no broker, no API keys needed)
         run: pytest -q
+      - name: Offline demo
+        run: python demo.py
 
   secret-scan:
     runs-on: ubuntu-latest

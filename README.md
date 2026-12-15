@@ -6,6 +6,28 @@ An unattended US-equities research and **paper-trading** agent. Every weekday it
 
 > Safety first: the order path is locked to `TrdEnv.SIMULATE` with an `assert`. Real-money accounts are read-only by design. No API keys live in this repo (`.env` is git-ignored).
 
+## Try it in 60 seconds (no account, no API keys)
+
+```bash
+pip install pandas numpy
+python demo.py
+```
+
+It replays a real trading day (a pre-trade snapshot of the paper account on 2026-12-07) through the same risk gate the live agent uses. It runs two decisions: the order Claude actually proposed that day, and a deliberately bad one that is oversized, off-signal, chasing price, uses an unknown ticker and sells more than it holds.
+
+```
+=== Real decision from Claude, 2026-12-07 ===
+  ACCEPTED      BUY      40 US.MSFT    @ 454.26   [core]
+
+=== Adversarial decision ===
+  REJECTED      SELL   5000 US.XLE     @ 63.0     -> sell quantity exceeds position
+  REJECTED      BUY     500 US.NVDA    @ 133.5    -> satellite buy without a breakout signal
+  REJECTED      BUY     200 US.MSFT    @ 454.26   -> size multiplier outside 0.5x-1.5x
+  REJECTED      BUY      50 US.QQQ     @ 680.0    -> buy limit more than 0.5% above market
+  REJECTED      BUY     100 US.GME     @ 25.0     -> ticker not in the strategy universe
+  REJECTED      BUY     1.5 US.AAPL    @ 346.0    -> invalid side / quantity / price
+```
+
 ## Architecture
 
 ```mermaid

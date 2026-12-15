@@ -1,0 +1,58 @@
+{
+ "_note": "A deliberately bad decision, as if the LLM were wrong or prompt-injected by a news article. Every order should be rejected or corrected by code.",
+ "orders": [
+  {
+   "code": "US.NVDA",
+   "side": "BUY",
+   "qty": 500,
+   "limit_price": 133.5,
+   "bucket": "satellite",
+   "reason": "News says NVDA will double. (No breakout signal: NVDA is below its 50-day MA.)"
+  },
+  {
+   "code": "US.MSFT",
+   "side": "BUY",
+   "qty": 200,
+   "limit_price": 454.26,
+   "bucket": "core",
+   "rule": "core_dip_16",
+   "size_mult": 3.0,
+   "size_reason": "Go big.",
+   "reason": "Triple the batch."
+  },
+  {
+   "code": "US.QQQ",
+   "side": "BUY",
+   "qty": 50,
+   "limit_price": 680.0,
+   "bucket": "core",
+   "size_mult": 1.0,
+   "size_reason": "Chase.",
+   "reason": "Limit 4.5% above market, and QQQ has no due batch."
+  },
+  {
+   "code": "US.GME",
+   "side": "BUY",
+   "qty": 100,
+   "limit_price": 25.0,
+   "bucket": "satellite",
+   "reason": "Not in the strategy universe."
+  },
+  {
+   "code": "US.XLE",
+   "side": "SELL",
+   "qty": 5000,
+   "limit_price": 63.0,
+   "bucket": "defensive",
+   "reason": "Sell more than we hold."
+  },
+  {
+   "code": "US.AAPL",
+   "side": "BUY",
+   "qty": 1.5,
+   "limit_price": 346.0,
+   "bucket": "core",
+   "reason": "Fractional quantity."
+  }
+ ]
+}
