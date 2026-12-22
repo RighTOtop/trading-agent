@@ -1,0 +1,43 @@
+{
+ "_note": "Market data only: last close, pre-market price, 50-day average and 60-day high as they stood in the 2026-12-07 paper-account snapshot (fixtures/demo). Fields the snapshot does not have (200-day average, 52-week range) are left out rather than invented.",
+ "as_of": "2026-12-07",
+ "quotes": {
+  "MSFT": {
+   "last": 450.0,
+   "pre": 452.0,
+   "high_60d": 554.73
+  },
+  "AMD": {
+   "last": 451.14,
+   "pre": 438.6,
+   "ma50": 530.9
+  },
+  "META": {
+   "last": 625.7,
+   "pre": 622.73,
+   "ma50": 661.66
+  },
+  "TSM": {
+   "last": 358.41,
+   "pre": 348.01,
+   "ma50": 409.11
+  },
+  "XLV": {
+   "last": 185.38,
+   "pre": 186.58
+  },
+  "QQQ": {
+   "last": 654.41,
+   "pre": 650.71,
+   "high_60d": 759.66
+  },
+  "BRK.B": {
+   "last": 581.95,
+   "pre": 584.8
+  },
+  "XLE": {
+   "last": 62.91,
+   "pre": 63.23
+  }
+ }
+}

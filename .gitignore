@@ -1,16 +1,26 @@
-# secrets and personal config
+# secrets and personal config: the workspace files that must never be committed
 .env
 config.json
+portfolio.json
 holding_rules.md
+earnings_confirmed.json
 .mcp.json
 .claude/
 # runtime output
 agent/
 briefs/
 live/
+runs/
+out/
 data/
 data_long/
 report_*
 brief_*
 *.log
+# python
 __pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

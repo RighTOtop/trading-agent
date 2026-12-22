@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-01-02",
+  "cash": 5000.00,
+  "positions": [
+    {"ticker": "MSFT", "qty": 10, "cost": 420.00, "theme": "software"},
+    {"ticker": "XLV", "qty": 20, "cost": 150.00, "theme": "defensive"}
+  ],
+  "watch": ["QQQ", "BRK.B"],
+  "notes": {"MSFT": "Long-term hold."},
+  "policy": {"cash_target": 0.20, "never_sell_below_cost": true, "max_position": 0.25}
+}

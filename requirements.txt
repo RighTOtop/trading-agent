@@ -1,4 +1,5 @@
+# Live use (broker gateway and collectors). The offline demo, the tests' core and the evals need none of these.
 moomoo-api
 pandas
 numpy
-edgartools
+tzdata; platform_system == "Windows"

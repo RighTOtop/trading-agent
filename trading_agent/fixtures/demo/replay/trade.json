@@ -1,0 +1,5 @@
+{
+ "_note": "The order Claude actually proposed that day. Text translated from the original Chinese output; numbers unchanged. Stored as a replay recording so the demo re-runs that day's decision with no model call.",
+ "tag": "trade",
+ "text": "{\"market_view\": \"Tight macro (10y 5.07%, CPI 4.08%, ~97% odds of a hike at the 12/9 FOMC). OpenAI missing revenue targets is weighing on AI names; MSFT fell 8.7% last week. All satellites are below their 50-day MA, so only MSFT's due core batch is executed, at a smaller size.\", \"orders\": [{\"code\": \"US.MSFT\", \"side\": \"BUY\", \"qty\": 40, \"limit_price\": 454.26, \"bucket\": \"core\", \"rule\": \"core_dip_16\", \"size_mult\": 0.6, \"size_reason\": \"MSFT is 18.9% below its 60-day high, past the -16% step, so the batch is due. But a likely Fed hike on 12/9 and CPI on 12/10 are close and the 10y yield is still rising, so take 0.6x (about $18.5k vs a standard $30.8k batch) and keep dry powder.\", \"reason\": \"core_signals shows MSFT batch_due=1 (batches_done=2, -18.9% from high). Limit = premarket 452.0 x 1.005. After this batch MSFT is ~7% of equity (cap 10%); cash stays ~38%.\"}]}"
+}
