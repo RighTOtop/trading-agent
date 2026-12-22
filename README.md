@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/RighTOtop/trading-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RighTOtop/trading-agent/actions/workflows/ci.yml)
 
-An LLM agent that has run unattended on a home PC since October 2026. Every weekday evening it trades a **simulated** US-equities account, writes a daily market brief, and drafts portfolio advice for a person to act on.
+An LLM agent that has run unattended on a home PC since October 2026. On weekday evenings it trades a **simulated** US-equities account, writes a daily market brief, and drafts portfolio advice for a person to act on.
 
 It is built on one rule: **the model proposes, code disposes.** The model reads the market and returns JSON. It has no tools that can act, no account access and no say over any limit. Python computes the signals, checks every proposed order against hard limits, adds the exits the model forgot, and is the only thing that talks to the broker, which is a paper account.
 
@@ -61,22 +61,22 @@ The same four pieces sit under all three: a model backend that can be swapped fo
 ```mermaid
 flowchart LR
   subgraph observe
-    Q[Quotes and bars<br/>moomoo OpenD] --> S[Signals<br/>Python]
-    N[News, filings, earnings,<br/>Fed odds, global events] --> C[Context<br/>untrusted text]
+    Q["Quotes and bars<br/>moomoo OpenD"] --> S["Signals<br/>Python"]
+    N["News, filings, earnings,<br/>Fed odds, global events"] --> C["Context<br/>untrusted text"]
   end
   subgraph remember
-    J[Journal: last 5 runs]
-    L[Lessons file<br/>rewritten weekly by the agent]
+    J["Journal: last 5 runs"]
+    L["Lessons file<br/>rewritten weekly by the agent"]
   end
-  S --> P[Prompt]
+  S --> P["Prompt"]
   C --> P
   J --> P
   L --> P
-  P --> M[Claude, headless<br/>no tools that can act]
-  M -->|decision JSON| G{Risk gate<br/>31 rules, pure Python}
+  P --> M["Claude, headless<br/>no tools that can act"]
+  M -->|decision JSON| G{"Risk gate<br/>31 rules, pure Python"}
   S -->|forced exits| G
-  G -->|accepted| B[Paper account<br/>limit orders]
-  G -->|rejected + reason code| R[Journal and trace]
+  G -->|accepted| B["Paper account<br/>limit orders"]
+  G -->|rejected + reason code| R["Journal and trace"]
   B --> R
   R --> J
 ```

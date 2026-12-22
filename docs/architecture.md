@@ -18,7 +18,7 @@ The model is in the middle and nowhere else. What it is given is computed by cod
 
 ```mermaid
 flowchart TD
-  cli[cli.py] --> paper
+  cli["cli.py"] --> paper
   cli --> brief
   cli --> advisor
   cli --> evals
@@ -28,12 +28,15 @@ flowchart TD
   advisor --> llm
   evals --> paper
   evals --> advisor
+  evals --> llm
   brief --> advisor
   ops --> llm
-  paper --> broker[(paper/broker.py<br/>the only order path)]
-  advisor --> quotes[(advisor/quotes.py<br/>quote connection only)]
-  brief --> collectors[collectors/<br/>one process per source]
+  paper --> broker[("paper/broker.py<br/>the only order path")]
+  advisor --> quotes[("advisor/quotes.py<br/>quote connection only")]
+  brief --> collectors["collectors/<br/>one process per source"]
 ```
+
+Left out of the picture to keep it readable: `llm/guard.py` and the brief call `ops/notify.py` for desktop alerts, and the scorecard page in `ops/` runs the evals.
 
 | Package | Role | May it reach the broker? |
 |---|---|---|
