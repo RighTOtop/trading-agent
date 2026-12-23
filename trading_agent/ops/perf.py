@@ -159,7 +159,7 @@ def svg_chart(rows, s, width=860, height=400) -> str:
         if month >= d0:
             out.append(f'<text class="t2" x="{x(month):.1f}" y="{top + ph + 18}" font-size="11" text-anchor="middle">{month:%b}</text>')
         month = dt.date(month.year + month.month // 12, month.month % 12 + 1, 1)
-    out.append(f'<text class="t2" x="{left}" y="{top + ph + 18}" font-size="11">{d0:%b %-d}</text>')
+    out.append(f'<text class="t2" x="{left}" y="{top + ph + 18}" font-size="11">{d0:%b} {d0.day}</text>')   # not %-d: Windows has no such directive
     for k, _ in reversed(SERIES):                                          # paper drawn last, on top
         pts = " ".join(f"{x(d):.1f},{y(r[k]):.1f}" for d, r in zip(days, rows))
         out.append(f'<polyline class="s-{k}" points="{pts}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')

@@ -7,10 +7,15 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest]
         python-version: ["3.11", "3.13"]
+        include:
+          - os: windows-latest          # the agent's home is a Windows PC
+            python-version: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +33,7 @@ jobs:
         run: python -m trading_agent eval --fuzz 20000 --md eval_report.md
       - name: Publish the eval report
         if: always()
+        shell: bash
         run: cat eval_report.md >> "$GITHUB_STEP_SUMMARY"
 
   secret-scan:
