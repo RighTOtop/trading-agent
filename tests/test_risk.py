@@ -53,6 +53,25 @@ def test_malformed_orders_rejected(bad):
     assert not ok and rej
 
 
+@pytest.mark.parametrize("field,value", [(f, v) for f in ("qty", "limit_price")
+                                         for v in ("10", "10.0", True, [10], {"v": 10}, math.nan, -math.inf)])
+def test_a_number_written_as_text_or_as_a_flag_is_not_a_number(field, value):
+    """float("10") is 10.0, so a looser check lets "10" through to the broker call, where int("10.0") raises.
+    Found while porting the gate fixes to the live script: the fuzzer had never drawn a numeric string."""
+    sat = {"NVDA": {"breakout": True, "last": 100}}
+    good = order("US.NVDA", qty=10, px=100.0, bucket="satellite")
+    assert [o["qty"] for o in run([good], sat=sat, last={"US.NVDA": 100})[0]] == [10]
+    ok, rej = run([dict(good, **{field: value})], sat=sat, last={"US.NVDA": 100})
+    assert not ok and codes(rej) == ["BAD_SHAPE"]
+
+
+def test_a_sell_with_text_for_a_number_does_not_hold_up_the_stop_loss():
+    a = acct(positions={"US.NVDA": pos(50, 90)})
+    sat = {"NVDA": {"stop_8pct": True, "held_qty": 50, "last": 90}}
+    ok, rej = run([order("US.NVDA", "SELL", "50", 90.0, "satellite")], a=a, sat=sat, last={"US.NVDA": 90})
+    assert [(o["qty"], bool(o.get("auto"))) for o in ok] == [(50, True)] and codes(rej) == ["BAD_SHAPE"]
+
+
 def test_max_orders_per_run():
     last = {f"US.{t}": 100 for t in P.SAT}
     sat = {t: {"breakout": True} for t in P.SAT}

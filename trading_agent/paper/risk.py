@@ -54,6 +54,10 @@ def live_prices(premarket, last) -> dict:
     return out
 
 
+def _is_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
 def _exit_orders(pos, sat, last, live, lang):
     """Exits the rules require: satellite stop-loss / close below the 50-day average, and ended ideas.
 
@@ -144,9 +148,9 @@ def validate(decision, acct, core, sat, last, opt_cands, paused, ideas=None, dfn
         # The cap bounds the model's activity; orders the gate adds itself are on top of it.
         if not o.get("auto") and sum(1 for x in ok if not x.get("auto")) >= MAX_ORDERS:
             why = ("MAX_ORDERS", dict(n=MAX_ORDERS))
-        elif (side not in ("BUY", "SELL") or not (math.isfinite(qty) and math.isfinite(px))
-              or qty <= 0 or px <= 0 or qty != int(qty)):
-            why = ("BAD_SHAPE", {})
+        elif (side not in ("BUY", "SELL") or not (_is_number(o.get("qty")) and _is_number(o.get("limit_price")))
+              or not (math.isfinite(qty) and math.isfinite(px)) or qty <= 0 or px <= 0 or qty != int(qty)):
+            why = ("BAD_SHAPE", {})                           # "40" and true are not numbers: the broker call needs real ones
         elif side == "SELL":
             held = pos.get(code)
             if not held or qty + sold.get(code, 0) > held["qty"]:     # across the whole run, not per order

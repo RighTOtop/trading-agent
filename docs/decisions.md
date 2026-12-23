@@ -64,6 +64,8 @@ Short records of choices that shaped the system: what was decided, why, and what
 
 **Decision.** Every order is shape-checked first and rejected with `BAD_SHAPE`. A reply that is not a decision at all is treated as an empty decision. In both cases forced exits still go out.
 
+**Tightened 2026-12-23.** A quantity or a price must be a real number. `"40"` and `true` convert to numbers without complaint, so the first version of the check let them through to the broker call, where `int("40.0")` raises in the middle of sending orders. The fuzzer had passed because its generator never wrote a number as text: a fuzzer only finds what it can reach. The case is now a unit test, and it turned up while the gate fixes were being carried over to the live script by hand.
+
 ## 10. Reason codes, with text in two languages (2026-12)
 
 **Decision.** Every rejection carries a machine code (`CASH_FLOOR`) and parameters; `i18n.py` turns it into English or Chinese text.
