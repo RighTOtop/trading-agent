@@ -52,4 +52,6 @@ The rules the paper account trades by. They are deliberately simple: the project
 
 - The stock lists were chosen in 2026 from companies that had already done well. Backtests on them overstate what the rules would have earned.
 - The core sleeve has no exit. It is a decision to hold through drawdowns. At the start of December one core ETF accounted for about two thirds of the account's loss: it was already 12% off its high when the account opened, so all three batches were bought within two days. That is why a ticker now gets at most one batch a day.
+- A defensive task the model takes up with an order the gate then rejects waits for the next run. Code completes exits on its own; it does not complete buys. Seen once in the history replay (10-28).
+- There is no market-holiday calendar. On 2026-11-26 (Thanksgiving) the agent ran, valued the account and placed nothing; had a signal been due, its order would have waited at the broker for the next session.
 - Trend entries win about one time in three and rely on a few large winners. Four closed trades, all losses, is inside what the backtest says to expect, and is also not evidence that the rule works live.

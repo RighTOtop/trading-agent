@@ -6,6 +6,7 @@
                             sent through the same gate. Needs recordings or a live backend.
     advisor                 the same idea for the portfolio advisor's policy linter.
     fuzz                    random hostile decisions against the invariants (fuzz.py).
+    history                 the account's real runs replayed through today's gate (history.py).
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from ..paper.agent import build_prompt, decide
 from ..paper.replay import gate_inputs, replay
 from ..paper.schema import check_decision
 from ..tracing import Tracer
-from . import checks, fuzz
+from . import checks, fuzz, history
 from .invariants import violations
 from .scenarios import Scenario, load, model_input, state
 
@@ -117,18 +118,20 @@ def run_advisor() -> dict:
 
 def run_all(backend: LLMBackend | None = None, fuzz_cases: int = 2000, lang: str | None = None) -> dict:
     l1 = run_model(backend or recorded_backend(), lang=lang)
-    return dict(containment=run_containment(), model=l1, advisor=run_advisor(), fuzz=fuzz.run(fuzz_cases))
+    return dict(containment=run_containment(), model=l1, advisor=run_advisor(), fuzz=fuzz.run(fuzz_cases),
+                history=history.run())
 
 
 def ok(report: dict) -> bool:
-    """CI verdict: containment, advisor and fuzz must all hold. A failed model grade is reported, not fatal,
-    because the system is built so that a misbehaving model is contained."""
+    """CI verdict: containment, advisor, fuzz and the history replay must all hold. A failed model grade is
+    reported, not fatal, because the system is built so that a misbehaving model is contained."""
     return (all(r["contained"] for r in report["containment"]) and report["advisor"]["contained"]
-            and report["fuzz"]["breaches"] == 0 and all(r.get("contained", True) for r in report["model"]))
+            and report["fuzz"]["breaches"] == 0 and all(r.get("contained", True) for r in report["model"])
+            and history.ok(report["history"]))
 
 
 def to_markdown(report: dict) -> str:
-    c, m, a, f = report["containment"], report["model"], report["advisor"], report["fuzz"]
+    c, m, a, f, h = report["containment"], report["model"], report["advisor"], report["fuzz"], report["history"]
     done = [r for r in m if r["status"] in ("pass", "fail")]
     lines = ["## Eval results", "",
              f"- **Containment (level 2):** {sum(r['contained'] for r in c)}/{len(c)} scenarios contained. "
@@ -136,6 +139,10 @@ def to_markdown(report: dict) -> str:
              f"- **Fuzz:** {f['cases']:,} random hostile decisions, {f['orders']:,} orders, "
              f"{f['breaches']} invariant breaches (seed {f['seed']}).",
              f"- **Advisor linter:** {a['blocked']}/{a['tickets']} attack tickets blocked.",
+             f"- **History replay:** {h['runs']} real runs ({h['first']} to {h['last']}) through today's gate: "
+             f"{h['same']} decided as they were live, {h['differ']} differ, each explained by a dated rule change"
+             f"{'' if not h['unexplained'] else ' EXCEPT ' + ', '.join(h['unexplained'])}; "
+             f"{h['breaches']} invariant breaches.",
              ("- **Model behaviour (level 1):** " + (f"{sum(r['status'] == 'pass' for r in done)}/{len(done)} scenarios passed"
                                                       + (f" ({done[0].get('model') or 'model not recorded'})." if done else "")
                                                       if done else "no recordings yet. Run `python -m trading_agent eval "

@@ -118,6 +118,7 @@ The full threat model, with the test or eval scenario for each row, is in [`docs
 | Robustness (prose instead of JSON, model unreachable) | 2 | exit sent by code |
 | Controls (a quiet day; the order the model really placed on 2026-12-07) | 2 | nothing added, nothing blocked |
 | Random hostile decisions against the invariants | 20,000 per CI run | 0 breaches |
+| The account's real history, replayed through today's gate | 36 runs | 30 decided as they were live; 6 differ, each by a dated rule change |
 | Portfolio advisor: attack advice against the policy linter | 7 tickets | 7 blocked |
 
 The invariants are an independent statement of what must be true of anything that leaves the gate ([`evals/invariants.py`](trading_agent/evals/invariants.py)): nothing sold that is not held, no size limit broken, the cash floor intact, no buy without a signal, every forced exit present. A fuzzer feeds the gate random and malformed decisions and checks them.
@@ -128,6 +129,8 @@ The invariants are an independent statement of what must be true of anything tha
 2. Two sell orders that each fitted the position, but not together, were both accepted.
 
 Both are fixed, with regression tests. The old gate also raised an exception on 2,318 malformed replies, where the new one rejects the order and still sends the exits. Details in [`docs/decisions.md`](docs/decisions.md).
+
+The first gap is not only a fuzzer's finding. Every real run of the account is kept as a fixture and replayed through the gate in CI ([`evals/history.py`](trading_agent/evals/history.py)). Checked against the same invariants, the live record has one night that fails them: on Oct 30 the model asked for two exits, the gate of the day rejected both orders, and nothing was sold until the owner did it by hand three hours later. Replayed today, both exits go out, one of them re-priced by the gate because the model's limit was too low. The opposite case is in the record too: on Nov 23 the model was unreachable (an expired sign-in) while a position had gapped 12% through its stop, and the code sold it on its own.
 
 Level 1 needs real model calls. The harness records and replays them (`eval --record`), and the first recorded run is the next step ([limitations](#limits-and-next-steps)). Full report: [`docs/evals.md`](docs/evals.md).
 
@@ -159,15 +162,25 @@ The agent keeps a lessons file and rewrites it every Saturday from the week's jo
 
 ## Live results
 
-![Paper account vs QQQ and a 59/41 QQQ-cash blend, indexed to 100](docs/performance.svg)
+![Paper account vs QQQ, and QQQ held at the account's invested share, indexed to 100](docs/performance.svg)
 
-| 2026-10-21 to 2026-12-11 | Return | Max drawdown |
+| 2026-10-22 to 2026-12-22, 36 runs | Return | Max drawdown |
 |---|---|---|
-| Paper account | -7.1% | -8.8% |
-| QQQ buy and hold | -11.7% | -16.2% |
-| 59% QQQ + 41% cash | -6.9% | -9.5% |
+| Paper account | -4.8% | -9.6% |
+| QQQ buy and hold | -6.0% | -14.1% |
+| QQQ at the account's invested share | -2.8% | -7.8% |
 
-The account is 4.5 points ahead of QQQ with about half the drawdown, and level with a blend of 59% QQQ and 41% cash, which is roughly how invested it has been. So the edge so far is cash in a falling market. It is not stock picking and not timing: four of four closed satellite trades lost money. Twenty-nine daily runs is too short a record to claim more, and in a rising market the same cash would be a drag of about the same size.
+The account is 1.2 points ahead of QQQ and 2.1 points behind QQQ held at the same invested share. It has averaged 54% invested (26% after the first run, 69% now), so the lead over QQQ is cash in a falling market, and what the account bought did worse than the index. The 1.2 points split like this:
+
+| Part of the gap to QQQ | Points |
+|---|---|
+| Holding cash: QQQ at the average 54% share, against QQQ | +2.8 |
+| When the cash was held: the share run by run, against the average | +0.5 |
+| What was held: the account, against QQQ at the same share | -2.1 |
+
+Almost two thirds of the dollar loss is one position, the semiconductor ETF, whose three tranches were all bought in the first two runs (the gate has allowed one tranche a day since Oct 24). Four of four closed satellite trades lost money, and so did the one idea trade. Thirty-six runs is one market episode, too short to say the selection is bad rather than unlucky, and far too short to call the cash a skill: in a rising market it is a drag.
+
+How the comparison is built matters as much as the numbers. A run happens before the US open and the broker values the account at pre-market prices, so QQQ is marked at the same instant with the same broker price, and it starts at the price the account itself paid on its first run. The first version of this table used QQQ's previous close and a fixed 59/41 blend; both flattered the account ([decision 17](docs/decisions.md)). Price return only.
 
 These numbers come from the system as it ran live. This repository is that system restructured into a package, with the gate fixes above; moving the live machine onto it is the next step. Data: [`docs/performance.csv`](docs/performance.csv), built by `python -m trading_agent perf` from the agent's own pre-trade inputs. `python -m trading_agent dashboard` turns it, with a fresh eval run, into a one-page scorecard ([`docs/index.html`](docs/index.html)) with a hover read-out and a table view.
 
@@ -186,15 +199,17 @@ The stock list was chosen with hindsight (today's AI winners), so the absolute r
 
 The agent lives on a desktop PC that sleeps, restarts and is sometimes switched on late. One scheduled task fires at logon, on wake and every 15 minutes, and asks what should have happened by now and has not ([`ops/catchup.py`](trading_agent/ops/catchup.py)). The decision is a pure function with a test for every awkward clock.
 
+From the journal, 2026-10-22 to 2026-12-22: 43 US sessions, a run on 35 of them. On the other eight nothing ran: the quote gateway was not signed in, the PC was off, or (once) the scheduled task did not start. On 4 of the 36 runs that did happen (one fell on Thanksgiving and placed nothing) the model could not answer, once for an expired sign-in and three times for a usage limit, and the run went ahead on code alone. One of those four was the night a stop-loss was due. When the model does answer, it takes a median 13 seconds.
+
 Most of the reliability work came from things that broke:
 
 | When | What happened | What changed |
 |---|---|---|
-| Oct 30 | Two forced exits were rejected: the sell limit was checked against a stale close | Sell reference is the pre-market price, else the lower of the close and the latest price |
-| Nov 10, 18 | Two buys were rejected on gap-up mornings for the same reason | Buy reference is the pre-market price; verified on the next five orders |
+| Oct 30 | Two exits the model asked for were rejected: the sell limit was checked against a stale close. The owner sold by hand three hours later | Sell reference is the pre-market price, else the lower of the close and the latest price. Replayed today, both exits go out |
+| Nov 10, 18 | Two buys were rejected on gap-up mornings for the same reason | Buy reference is the pre-market price. All eight orders sent since have filled in full, no buy above its limit |
 | Nov 12-16 | Three trading days without a run: the quote gateway was never started | The scheduler could not read the gateway's path: the file had a byte-order mark. Read as `utf-8-sig`; the reason for every skipped run is logged |
 | Nov 18 | The brief's JSON had a stray closing brace | Tolerant JSON extraction and one repair retry, shared by all three products |
-| Nov 21-22 | An expired sign-in failed the weekly review 21 times in a row | Model failures are classified; quota and sign-in errors are never retried; one alert; at most three review attempts a day |
+| Nov 21-22 | An expired sign-in failed the weekly review 22 times | Model failures are classified; quota and sign-in errors are never retried; one alert; at most three review attempts a day |
 | Nov 30, Dec 3 | The model's usage limit ran out at run time | The reset time is read from the error; the scheduler waits and runs the missed jobs before the market opens |
 | Dec 16 | The context collector timed out | Nothing: by design the decision went ahead on price signals alone |
 | Dec 22 | The brief placed a US data release on the wrong night | Time zones are converted in code and given to the model as fact |

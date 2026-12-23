@@ -25,7 +25,8 @@ is `trading_agent/prompts/trader.*.md`, sent with every decision.)
   `trading_agent/fixtures/evals/scenarios.json` if it answers a new threat.
 - Fixtures say what they are. A hand-written model reply is labelled as hand-written in its `_note`; only real
   recordings may be described as model output.
-- Results are reported against a fair benchmark (QQQ, and QQQ at the account's average invested share).
+- Results are reported against a fair benchmark: QQQ marked at the same instant as the account, and QQQ at the
+  account's own invested share (`ops/perf.py`).
   Do not describe a result as stock-picking skill unless the comparison supports it.
 - The collectors under `trading_agent/collectors/` are production scripts kept close to how they run; they
   write Chinese text reports for the owner. Everything else is English.

@@ -44,7 +44,7 @@ Left out of the picture to keep it readable: `llm/guard.py` and the brief call `
 | `paper/` | Signals, prompt assembly, risk gate, journal, snapshot replay, and `broker.py` | Only `broker.py`, simulated environment only |
 | `brief/` | Collect, analyse, ground, render, time zones | No (quotes only, through collectors) |
 | `advisor/` | Portfolio view, policy linter, draft-lint-revise loop, renderers | No (quotes only) |
-| `evals/` | Scenarios, graders, invariants, fuzzer, runner | No |
+| `evals/` | Scenarios, graders, invariants, fuzzer, replay of the account's real history, runner | No |
 | `ops/` | Catch-up scheduler, desktop notifications, performance report | No |
 | `collectors/` | Data-source scripts, each run as a subprocess with a timeout | No (quotes only) |
 

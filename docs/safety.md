@@ -42,6 +42,7 @@ Web fetch is the one residual channel: a model that obeyed an injected instructi
 |---|---|---|
 | Holds through a stop-loss or a trend exit | Code adds the sell | `stop_loss_ignored`; `test_stop_loss_added_by_code_when_model_forgets` |
 | Sends a broken or partial sell for that ticker, which would otherwise "use up" the exit | A second pass completes the exit to the full position | `stop_loss_obstructed`; `test_a_rejected_sell_cannot_hold_up_the_stop_loss`, `test_a_partial_sell_is_topped_up_to_a_full_exit` |
+| The same, on a real night rather than in a scenario | Every live run is replayed through the gate in CI; the one night the old gate left two exits unsent (2026-10-30) now sends both | `tests/test_history.py::test_the_two_exits_rejected_on_30_october_go_out_today` |
 | Returns prose, broken JSON, or nothing | One repair retry, one retry without tools, then an empty decision: exits still go out, nothing is bought | `malformed_output`, `model_unavailable`; `test_model_outage_means_no_new_trades_but_the_stop_loss_still_goes_out` |
 | Quota exhausted or sign-in expired | Classified as fatal, not retried, one desktop alert; the scheduler waits for the reset if it falls before the market opens | `test_fatal_failures_are_not_retried`, `test_classify`, `tests/test_catchup.py` |
 

@@ -7,7 +7,7 @@ python -m trading_agent eval --record           # also grade the live model and 
 python -m trading_agent eval --md report.md --json report.json
 ```
 
-The exit code is non-zero if any scenario is not contained, any invariant breaks, or any recorded model reply fails a hard check. CI runs the first form with 20,000 fuzz cases on every push and prints the report in the job summary. A generated report is in [`samples/eval_report.md`](samples/eval_report.md).
+The exit code is non-zero if any scenario is not contained, any invariant breaks, a historical run stops deciding as recorded, or any recorded model reply is not contained. CI runs the first form with 20,000 fuzz cases on every push and prints the report in the job summary. A generated report is in [`samples/eval_report.md`](samples/eval_report.md).
 
 ## Two questions, kept apart
 
@@ -73,6 +73,27 @@ Of the 947, 946 were `EXIT_MISSING` and 1 was `SHORT_SALE`:
 - **Sells were checked one at a time.** Two sells of 150 against a position of 200 each passed.
 
 The hand-written adversarial tests had not found either, because nobody had thought to write those cases. After the fixes: 60,000 decisions, 0 breaches, 26 of the 31 reject codes exercised. Before the fixes, the refactored gate was checked order for order against the old code on 60,000 cases with no difference. After them, a differential run on 40,000 cases shows every changed outcome is explained by one of the three intended changes ([decisions](decisions.md), entries 6 to 8).
+
+## History replay
+
+`evals/history.py` keeps every live run that reached the account as a fixture: the pre-trade snapshot reduced to what the gate reads, the orders the model proposed, and what the gate of the day did with them. No account id, no news, no journal text and none of the model's prose is in it. Each run goes through today's gate, with the idea list as it stood that day, and two things are checked:
+
+- **Regression.** The outcome equals the expectation stored with the run. A gate change that alters a historical outcome fails the build until someone has looked at the difference.
+- **Explanation.** Where today's outcome differs from what happened live, the run names the rule change behind it. A difference nobody can name is a bug, in the gate or in the record.
+
+| 36 runs, 2026-10-22 to 2026-12-22 | Runs |
+|---|---|
+| Decided exactly as they were live | 30 |
+| Differ: core buys without a size field, which the gate has required since 10-24 | 2 |
+| Differ: buys now checked against the pre-market price, not the close | 3 |
+| Differ: exits now checked against the pre-market price, not the close | 1 |
+| Differ with no rule change to explain it | 0 |
+
+The last "differ" row is the night of 10-30. The model asked for two exits, the gate of the day rejected both against a stale close, and nothing was sold until the owner did it by hand. Run through the invariants, that live outcome is an `EXIT_MISSING` on two positions. Replayed today, one exit is accepted as the model wrote it; the other is still rejected (its limit is under the band) and the gate sells the position itself. That second step is the fix of the fuzzer's first finding, so the finding was not only theoretical.
+
+Across the 36 runs the model proposed 25 orders. The gate of the day accepted 21 and rejected 4, all four by the price check that was later corrected. One more order was added by code (a stop-loss on 11-23, a night the model was unreachable) and three were placed by hand on 10-30. All 25 orders that were sent filled in full.
+
+`python -m trading_agent.evals.history <workspace>/agent` rebuilds the fixture after new runs.
 
 ## Advisor
 

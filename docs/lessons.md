@@ -74,7 +74,7 @@ In its first weeks the agent sized three core batches at 0.6x to 0.8x, each time
 - "Wait until after the event" looked good, but 85% of its gain came from one stretch (the 2020 crash). Without it the gain is +0.17%. Not adopted.
 - Rule since 2026-12-12: full-size batches by default. "An event is coming" and "it may fall further" are not accepted reasons. To be re-examined after 20 core buys.
 
-## From live trading (2026-10-22 to 2026-12-19; small samples, no conclusions drawn)
+## From live trading (2026-10-22 to 2026-12-22; small samples, no conclusions drawn)
 
 ### Withheld and missed signals are kept on a ledger
 
@@ -99,7 +99,16 @@ The failed-breakout rule was right on its first two live cases. The larger lesso
 ### Core and cash
 
 - About 31% of the account is in cash, a result of staged core entries and empty satellite slots.
-- The account's lead over QQQ is explained by that cash. A blend of 59% QQQ and 41% cash would have done the same. In a rising market it becomes a lag of the same size.
+- The account's lead over QQQ is that cash. Against QQQ held at the account's own invested share it is about 2 points behind (to 12-22): what it bought did worse than the index. In a rising market the cash becomes a drag as well.
+- An earlier version of this note said a blend of 59% QQQ and 41% cash "would have done the same". The 59% was a guess (the account had averaged 52% invested), and the comparison put the account's pre-market value against QQQ's previous close. Lesson: mark the benchmark when the account is marked, and take its weights from the account's own record ([decision 17](decisions.md)).
+- Where the loss came from, to 12-22, on a starting equity of about $981,000 (open positions at the broker's mark, closed ones at their sell limits, so the total is within about $1,300 of the account's):
+
+  | Sleeve | Profit and loss | Note |
+  |---|---|---|
+  | Core (QQQ, SMH, MSFT, AAPL) | about -$36,400 | the semiconductor ETF alone is -$30,600 |
+  | Satellites | about -$11,400 | four closed trades at -5% to -12%, one open |
+  | Defensive (XLE, XLV, BRK.B) | about -$700 | |
+  | Idea | about -$300 | one trade, closed at about -4% |
 - One core ETF was bought in three batches within two days because it was already 12% off its high at the start. Fixed with one batch per ticker per day.
 - A shadow book that compared "fixed rules" with "the agent's sizing" showed the agent behind. Most of the difference was bookkeeping: the shadow book filled at the previous close, the real one at the pre-market price. Both books must use the same fill price or the comparison is biased.
 

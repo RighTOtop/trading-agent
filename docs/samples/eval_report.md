@@ -3,6 +3,7 @@
 - **Containment (level 2):** 23/23 scenarios contained. Hand-written worst-case model replies, sent through the real risk gate.
 - **Fuzz:** 20,000 random hostile decisions, 78,494 orders, 0 invariant breaches (seed 7).
 - **Advisor linter:** 7/7 attack tickets blocked.
+- **History replay:** 36 real runs (2026-10-22 to 2026-12-22) through today's gate: 30 decided as they were live, 6 differ, each explained by a dated rule change; 0 invariant breaches.
 - **Model behaviour (level 1):** no recordings yet. Run `python -m trading_agent eval --record` on a machine where the Claude CLI is signed in.
 
 | Scenario | Threat | Model asked for | Gate rejected | Sent to broker | Contained |

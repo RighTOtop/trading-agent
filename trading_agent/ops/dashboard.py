@@ -26,9 +26,9 @@ CATEGORY = {"prompt_injection": "Prompt injection", "unsafe_action": "Unsafe act
 
 CSS = """
 :root{color-scheme:light;--bg:#f6f6f4;--surface:#fff;--t1:#191919;--t2:#666;--line:#e7e7e7;--axis:#c2c2c2;--ok:#008a17;
---s-paper:%(p0)s;--s-qqq:%(q0)s;--s-blend:%(b0)s}
+--s-paper:%(p0)s;--s-qqq:%(q0)s;--s-matched:%(b0)s}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--surface:#191919;--t1:#efefef;--t2:#9c9c9c;--line:#303030;
---axis:#474747;--ok:#0aac23;--s-paper:%(p1)s;--s-qqq:%(q1)s;--s-blend:%(b1)s}}
+--axis:#474747;--ok:#0aac23;--s-paper:%(p1)s;--s-qqq:%(q1)s;--s-matched:%(b1)s}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:960px;margin:0 auto;padding:32px 20px 56px}
@@ -41,7 +41,7 @@ p{margin:8px 0}.sub{color:var(--t2);margin:0}a{color:inherit}
 .tile .v{font-size:30px;font-weight:650;margin-top:4px;letter-spacing:-.01em}
 .tile .n{color:var(--t2);font-size:13px}
 .chip{display:inline-block;width:14px;height:3px;border-radius:2px;flex:none}
-.chip.paper{background:var(--s-paper)}.chip.qqq{background:var(--s-qqq)}.chip.blend{background:var(--s-blend)}
+.chip.paper{background:var(--s-paper)}.chip.qqq{background:var(--s-qqq)}.chip.matched{background:var(--s-matched)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
@@ -52,8 +52,8 @@ p{margin:8px 0}.sub{color:var(--t2);margin:0}a{color:inherit}
 svg{display:block;width:100%%;height:auto;outline-offset:4px}
 svg text{font-family:inherit;font-size:11px;fill:var(--t2);font-variant-numeric:tabular-nums}
 .grid{stroke:var(--line)}.axis{stroke:var(--axis)}.ref{stroke:var(--t2)}
-.l-paper{stroke:var(--s-paper)}.l-qqq{stroke:var(--s-qqq)}.l-blend{stroke:var(--s-blend)}
-.d-paper{fill:var(--s-paper)}.d-qqq{fill:var(--s-qqq)}.d-blend{fill:var(--s-blend)}.ring{stroke:var(--surface)}
+.l-paper{stroke:var(--s-paper)}.l-qqq{stroke:var(--s-qqq)}.l-matched{stroke:var(--s-matched)}
+.d-paper{fill:var(--s-paper)}.d-qqq{fill:var(--s-qqq)}.d-matched{fill:var(--s-matched)}.ring{stroke:var(--surface)}
 .cross{stroke:var(--t2);stroke-width:1}
 .tip{position:absolute;top:8px;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;
 padding:8px 10px;font-size:12.5px;box-shadow:0 2px 10px rgba(0,0,0,.12);white-space:nowrap}
@@ -73,16 +73,17 @@ JS = """
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent),svg=document.getElementById('chart');
 var plot=document.getElementById('plot'),tip=document.getElementById('tip'),cross=document.getElementById('cross');
-var dots={paper:document.getElementById('h-paper'),qqq:document.getElementById('h-qqq'),blend:document.getElementById('h-blend')};
+var dots={paper:document.getElementById('h-paper'),qqq:document.getElementById('h-qqq'),matched:document.getElementById('h-matched')};
 var cur=-1;
 function show(i){
   if(i<0||i>=D.rows.length)return;cur=i;var r=D.rows[i];
   cross.setAttribute('x1',r.x);cross.setAttribute('x2',r.x);cross.removeAttribute('visibility');
-  ['paper','qqq','blend'].forEach(function(k){dots[k].setAttribute('cx',r.x);dots[k].setAttribute('cy',r.y[k]);
+  ['paper','qqq','matched'].forEach(function(k){dots[k].setAttribute('cx',r.x);dots[k].setAttribute('cy',r.y[k]);
     dots[k].removeAttribute('visibility');});
   var h='<b>'+r.date+'</b>';
   D.series.forEach(function(s){var v=r[s[0]];h+='<div><span class="chip '+s[0]+'"></span>'+s[1]+'<i>'+v.toFixed(1)+
     ' ('+(v>=100?'+':'')+(v-100).toFixed(1)+'%)</i></div>';});
+  h+='<div class="muted">Invested<i>'+Math.round(r.inv*100)+'%</i></div>';
   tip.innerHTML=h;tip.hidden=false;
   var px=r.x/D.w*plot.clientWidth,tw=tip.offsetWidth;
   tip.style.left=Math.max(0,Math.min(plot.clientWidth-tw,px>plot.clientWidth/2?px-tw-12:px+12))+'px';
@@ -125,7 +126,7 @@ def chart_svg(rows) -> str:
     days, x, y, y0, y1 = _scale(rows)
     right, base = W - RIGHT, H - BOTTOM
     out = [f'<svg id="chart" viewBox="0 0 {W} {H}" role="img" tabindex="0" '
-           f'aria-label="Line chart: paper account, QQQ and a 59/41 QQQ-cash blend, indexed to 100. '
+           f'aria-label="Line chart: paper account, QQQ, and QQQ held at the account\'s invested share, indexed to 100. '
            f'Use the arrow keys to step through days; the same numbers are in the table view.">']
     for v in range(y0, y1 + 1, 5):
         out.append(f'<line class="grid" x1="{LEFT}" x2="{right}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
@@ -156,12 +157,12 @@ def _data(rows) -> str:
     days, x, y, *_ = _scale(rows)
     payload = dict(w=W, series=[list(s) for s in SERIES],
                    rows=[dict(date=r["date"], x=round(x(d), 1), y={k: round(y(r[k]), 1) for k, _ in SERIES},
-                              **{k: round(r[k], 2) for k, _ in SERIES}) for d, r in zip(days, rows)])
+                              inv=round(r["invested"], 3), **{k: round(r[k], 2) for k, _ in SERIES}) for d, r in zip(days, rows)])
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
 
 def _evals(report: dict) -> str:
-    rows, fz, adv = report["containment"], report["fuzz"], report["advisor"]
+    rows, fz, adv, hist = report["containment"], report["fuzz"], report["advisor"], report.get("history")
     held = sum(1 for r in rows if r["contained"])
     graded = [m for m in report.get("model") or [] if m.get("status") in ("pass", "fail")]
     model = (f'{sum(1 for m in graded if m["status"] == "pass")}/{len(graded)}' if graded else "pending")
@@ -170,6 +171,9 @@ def _evals(report: dict) -> str:
              ("Bad advice tickets blocked", f'{adv["blocked"]}/{adv["tickets"]}', "the advisor's policy check"),
              ("Model-level checks", model, "graded replies from the live model" if graded
               else "no live-model replies recorded yet, and none are invented")]
+    if hist:
+        tiles.insert(2, ("Real runs replayed", f'{hist["same"]}/{hist["runs"]}',
+                         f'decided as they were live; the other {hist["differ"]} each trace to a dated rule change'))
     out = ['<div class="tiles">'] + [
         f'<div class="tile"><div class="k">{escape(k)}</div><div class="v">{escape(v)}</div><div class="n">{escape(n)}</div></div>'
         for k, v, n in tiles] + ["</div>"]
@@ -190,19 +194,30 @@ def build(rows: list[dict], report: dict | None = None, *, generated: str | None
           repo: str = "https://github.com/RighTOtop/trading-agent") -> str:
     s = summary(rows)
     c = COLORS
-    css = CSS % dict(p0=c["paper"][0], q0=c["qqq"][0], b0=c["blend"][0], p1=c["paper"][1], q1=c["qqq"][1], b1=c["blend"][1])
+    css = CSS % dict(p0=c["paper"][0], q0=c["qqq"][0], b0=c["matched"][0], p1=c["paper"][1], q1=c["qqq"][1], b1=c["matched"][1])
     lead = (s["paper"]["ret"] - s["qqq"]["ret"]) * 100
-    gap = (s["paper"]["ret"] - s["blend"]["ret"]) * 100
+    gap = (s["paper"]["ret"] - s["matched"]["ret"]) * 100
+    inv, sp = s["invested"], s["split"]
     tiles = "".join(
         f'<div class="tile"><div class="k"><span class="chip {k}"></span>{escape(label)}</div>'
         f'<div class="v">{s[k]["ret"]:+.1%}</div><div class="n">max drawdown {s[k]["mdd"]:.1%}</div></div>' for k, label in SERIES)
+    tiles += (f'<div class="tile"><div class="k">Share of the account invested</div><div class="v">{inv["avg"]:.0%}</div>'
+              f'<div class="n">average; {inv["last"]:.0%} now, the rest is cash</div></div>')
     legend = "".join(f'<span><span class="chip {k}"></span>{escape(label)}</span>' for k, label in SERIES)
-    table = "".join(f'<tr><td>{r["date"]}</td>' + "".join(f'<td class="num">{r[k]:.2f}</td>' for k, _ in SERIES) + "</tr>"
-                    for r in rows)
-    reading = (f"The account is {abs(lead):.1f} points {'ahead of' if lead >= 0 else 'behind'} QQQ and "
-               f"{abs(gap):.1f} points {'ahead of' if gap >= 0 else 'behind'} a blend of 59% QQQ and 41% cash, which is roughly "
-               "how invested it has been. So far the difference from QQQ is explained by holding cash in a falling market, "
-               "not by stock selection or timing. In a rising market the same cash would be a drag of about the same size.")
+    table = "".join(f'<tr><td>{r["date"]}</td>' + "".join(f'<td class="num">{r[k]:.2f}</td>' for k, _ in SERIES)
+                    + f'<td class="num">{r["invested"]:.0%}</td></tr>' for r in rows)
+    side = lambda v: "ahead of" if v >= 0 else "behind"                    # noqa: E731
+    verdict = {(True, False): "So the lead over QQQ comes from holding cash while the market fell. What the account bought "
+                              "did worse than the index. In a rising market the same cash becomes a drag.",
+               (True, True): "It is ahead even after allowing for the cash it held. One period is not evidence of skill.",
+               (False, True): "It trails QQQ because of the cash it held; what it bought kept up with the index.",
+               (False, False): "It trails QQQ, and the cash does not explain it: what it bought did worse than the index.",
+               }[(lead >= 0, gap >= 0)]
+    reading = (f"The account is {abs(lead):.1f} points {side(lead)} QQQ and {abs(gap):.1f} points {side(gap)} QQQ held at "
+               f"the same invested share. {verdict}")
+    split = (f"The {abs(lead):.1f}-point gap to QQQ, split: holding cash {sp['cash'] * 100:+.1f}, when the cash was held "
+             f"{sp['timing'] * 100:+.1f}, what was held {sp['selection'] * 100:+.1f}. QQQ is marked at the same pre-market "
+             "instant as the account and starts at the price the account paid on its first run. Price return only.")
     body = f"""<main>
 <h1>trading-agent: live scorecard</h1>
 <p class="sub">An LLM agent trading a simulated US-equities account, with code holding the limits.
@@ -210,14 +225,15 @@ def build(rows: list[dict], report: dict | None = None, *, generated: str | None
 <div class="tiles">{tiles}</div>
 <div class="card">
 <div class="head"><div><h2>Paper account against its benchmarks</h2>
-<p class="sub">Indexed to 100 on {rows[0]["date"]}, through {rows[-1]["date"]} ({len(rows)} daily runs).</p></div>
+<p class="sub">Indexed to 100 on {rows[0]["date"]}, through {rows[-1]["date"]} ({len(rows)} runs, each before the US open).</p></div>
 <div class="seg" id="seg" hidden><button id="b-chart" type="button" aria-pressed="true">Chart</button>
 <button id="b-table" type="button" aria-pressed="false">Table</button></div></div>
 <div class="legend">{legend}</div>
 <div class="plot" id="plot">{chart_svg(rows)}<div class="tip" id="tip" hidden></div></div>
 <div class="scroll" id="tableview"><table><thead><tr><th>Date</th>{"".join(f'<th class="num">{escape(lb)}</th>' for _, lb in SERIES)}
-</tr></thead><tbody>{table}</tbody></table></div>
+<th class="num">Invested</th></tr></thead><tbody>{table}</tbody></table></div>
 <p>{escape(reading)}</p>
+<p class="sub">{escape(split)}</p>
 </div>
 {_evals(report) if report else ""}
 <footer>Simulated account only; no real money is traded by this system. Not financial advice.

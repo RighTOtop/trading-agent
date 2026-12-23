@@ -30,7 +30,7 @@ Short records of choices that shaped the system: what was decided, why, and what
 
 **Why.** Checked against the close, the band rejected two legitimate buys on gap-up mornings (11-10, 11-18) and, in an earlier form of the bug, two forced exits on a gap-down (10-30). The two buys were made a day later, 3.9% and 1.6% higher; the two exits were closed by hand.
 
-**Check.** The next five orders under the new rule all filled, none above its limit.
+**Check.** All eight orders sent since the change (six buys, two sells) filled in full, and no buy filled above its limit. Replayed with the references rebuilt from the pre-market prices saved on those nights, today's gate accepts both buys and sends both exits. It also turns down two defensive buys of 10-28 whose limits had been written off a close that was above the pre-market price (entry 18).
 
 ## 5. "Do not chase a failed breakout" moved from the prompt into code (2026-12)
 
@@ -109,3 +109,26 @@ Short records of choices that shaped the system: what was decided, why, and what
 **Decision.** The 41 KB `run_agent.py` and about 25 loose scripts became `trading_agent/` with separate signal, gate, journal and broker modules, a CLI, and tests that import nothing but the standard library.
 
 **State.** The live results in the README were produced by the script version. The package's gate was checked against it order for order (60,000 cases, no difference) before entries 6 to 9 were applied. The live machine has not been moved onto the package yet; the data collectors have been moved and compile-checked but not run from their new location.
+
+## 17. The benchmark is marked when the account is, and matched to its exposure (2026-12-23)
+
+**Decision.** The live results compare the account with QQQ marked at the same pre-market instant, by the same broker price, starting from the price the account itself paid on its first run. The second benchmark is QQQ held at the account's own invested share, run by run. The gap to QQQ is then split into cash, when the cash was held, and what was held ([`ops/perf.py`](../trading_agent/ops/perf.py)).
+
+**Why.** The first version of the table was wrong in three ways, and all three flattered the account:
+
+- It compared the account's pre-market equity with QQQ's previous close. The two can be several percent apart on a single morning.
+- It started QQQ at the close before the first run. QQQ opened 1.6% lower that day, before any order of the account could fill.
+- Its "59% QQQ + 41% cash" blend was a fixed guess. The account had averaged 52% invested at the time, and a blend at a fixed share cannot show whether the cash was held at good or bad moments.
+
+For the period the old table covered (to the run of 12-14) it showed the account 4.5 points ahead of QQQ and level with the blend. On the new basis the same period is 3.2 points ahead of QQQ and 1.4 points behind QQQ at the same invested share.
+
+**Check.** `tests/test_perf.py`. The three parts add up to the gap by construction. Measuring the share at the start of each interval instead of the end moves the matched benchmark from -2.8% to -2.4% (to 12-22), so the account is behind it either way. Dividends are ignored on both sides.
+
+## 18. The account's history is a test fixture (2026-12-23)
+
+**Decision.** Every live run that reached the account is kept as a reduced fixture (what the gate reads, nothing else) and replayed through the gate in CI ([`evals/history.py`](../trading_agent/evals/history.py)). A run's outcome must equal the recorded expectation, and any difference from what really happened must name a dated rule change.
+
+**Why.** Hand-written scenarios show what the gate does with attacks. History shows what it does with the proposals a real model really made, and turns "this refactor did not change behaviour" from a claim into a test.
+
+**What it showed.** 36 runs, 30 decided exactly as they were live. Six differ and each traces to one change: the sizing field of 10-24 (2 runs), the sell reference of 10-30 (1), the buy reference of 11-19 (3). Checked against today's invariants, the live outcome of 10-30 is an `EXIT_MISSING` on two positions: the weakness of entry 6, met in production six weeks before the fuzzer found it in the abstract. No live outcome breaks an invariant that was already a rule on the day.
+
