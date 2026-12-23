@@ -213,6 +213,18 @@ def test_claude_env_passes_only_the_claude_credentials(workspace, monkeypatch):
     assert "FINNHUB_API_KEY" not in env and "FRED_API_KEY" not in env
 
 
+def test_quiet_mode_prints_instead_of_popping_up(monkeypatch, capsys):
+    from trading_agent.ops import notify
+
+    def no_popup(*a, **kw):
+        raise AssertionError("a quiet run must not start a notification")
+    monkeypatch.setattr(notify.os, "name", "nt")
+    monkeypatch.setattr(notify.subprocess, "run", no_popup)
+    monkeypatch.setattr(notify, "QUIET", True)
+    notify.toast("trading-agent: Claude auth", "sign-in expired")
+    assert "sign-in expired" in capsys.readouterr().err
+
+
 def test_a_second_workspace_can_use_the_first_one_s_secrets_file(workspace, tmp_path, monkeypatch):
     """An eval workspace signs in with the main workspace's token without a second copy of it on disk."""
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)

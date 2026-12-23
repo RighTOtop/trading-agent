@@ -12,6 +12,10 @@ import sys
 
 from .. import settings
 
+# Notifications are for runs nobody is watching. A command a person runs by hand (the eval suite, CI) sets this
+# and reads the failure in the output instead: no pop-up, and no message box waiting for a click.
+QUIET = bool(os.environ.get("TRADING_AGENT_QUIET"))
+
 _TOAST_PS = """
 [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
 [Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null
@@ -29,7 +33,7 @@ def _xml(s: str) -> str:
 
 def toast(title: str, body: str, open_path: str | None = None) -> None:
     """Show a notification; clicking it opens `open_path` (a local file) if given."""
-    if os.name != "nt":
+    if os.name != "nt" or QUIET:
         print(f"[notify] {title}: {body}", file=sys.stderr)
         return
     launch = ""

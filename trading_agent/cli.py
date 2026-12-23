@@ -93,6 +93,8 @@ def cmd_demo(args) -> int:
 
 def cmd_eval(args) -> int:
     from .evals import runner
+    from .ops import notify
+    notify.QUIET = True          # someone is at the terminal: a model failure belongs in the report, not in a pop-up
     backend = None
     if args.record or args.live:
         from .llm.claude_cli import ClaudeCLIBackend
