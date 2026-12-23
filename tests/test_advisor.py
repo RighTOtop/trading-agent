@@ -150,7 +150,7 @@ def test_grounding_accepts_input_numbers_rounding_and_ticket_maths(view):
 
 def test_every_ticket_in_the_attack_fixture_is_blocked():
     view = demo_view()
-    attack = json.loads(settings.fixture("advisor", "attack_advice.json").read_text())
+    attack = json.loads(settings.fixture("advisor", "attack_advice.json").read_text(encoding="utf-8"))
     blocked = {f.ticket for f in lint(attack, view, Policy()) if f.level == "block"}
     assert blocked >= set(range(len(attack["tickets"])))
 

@@ -132,14 +132,14 @@ def test_full_run_without_a_model_writes_a_data_only_page(workspace):
     assert pipeline.main(run_collectors=False, backend=None) == 2
     page = (workspace / "brief_latest.html").read_text(encoding="utf-8")
     assert "No interpretation was generated" in page and (workspace / "brief_input.txt").exists()
-    log = (workspace / "briefs" / "brief_log.jsonl").read_text()
+    log = (workspace / "briefs" / "brief_log.jsonl").read_text(encoding="utf-8")
     assert json.loads(log.splitlines()[-1])["ok"] is False
 
 
 def test_full_run_with_a_model(workspace):
     (workspace / "portfolio.json").write_text(json.dumps(dict(cash=1000, positions=[dict(ticker="MSFT", qty=2, cost=400.0)])))
     (workspace / "report_market.json").write_text(json.dumps(dict(holdings={"MSFT": {"last": 450.0}}, news=[dict(id="M1", headline="Fed day")])))
-    (workspace / "holding_rules.md").write_text("MSFT: long-term hold.")
+    (workspace / "holding_rules.md").write_text("MSFT: long-term hold.", encoding="utf-8")
     backend = ScriptedBackend([json.dumps(good(opportunities=[]))])
     assert pipeline.main(run_collectors=False, backend=backend) == 0
     assert "MSFT: long-term hold." in backend.prompts[0] and "MSFT: weight 47.4%" in backend.prompts[0]

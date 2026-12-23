@@ -39,10 +39,10 @@ def test_accepted_order_is_sent_and_everything_is_written_down(workspace):
     assert [(o["code"], o["qty"]) for o in sent] == [("US.QQQ", 666)]
     assert entry["mode"] == "live" and not entry.get("error") and not entry["rejected"]
     a = workspace / "agent"
-    assert json.loads((a / "state.json").read_text())["core_batches"]["QQQ"] == 1
-    saved_input = json.loads((a / "input_20261207_2200.json").read_text())
+    assert json.loads((a / "state.json").read_text(encoding="utf-8"))["core_batches"]["QQQ"] == 1
+    saved_input = json.loads((a / "input_20261207_2200.json").read_text(encoding="utf-8"))
     assert saved_input["account"] == "paper" and "core_signals" in saved_input      # no account id in the model input
-    assert "US.QQQ" in (a / "report_paper.txt").read_text()
+    assert "US.QQQ" in (a / "report_paper.txt").read_text(encoding="utf-8")
     assert "Paper-account trading policy" in backend.prompts[0] and '"core_signals"' in backend.prompts[0]
     assert broker.closed
 
@@ -52,7 +52,7 @@ def test_defensive_sleeve_is_opened_by_code_even_if_the_model_says_nothing(works
     entry, _ = run(broker, [decision()], workspace)
     auto = sorted(o["code"] for o in broker.sent if o.get("auto"))
     assert auto == ["US.BRK.B", "US.XLE", "US.XLV"]
-    assert json.loads((workspace / "agent" / "state.json").read_text())["def_quarter"] == "2026Q4"
+    assert json.loads((workspace / "agent" / "state.json").read_text(encoding="utf-8"))["def_quarter"] == "2026Q4"
 
 
 def test_off_signal_order_is_rejected_logged_and_never_sent(workspace):
@@ -138,8 +138,8 @@ def test_weekly_review_rewrites_memory_and_keeps_the_previous_version(workspace)
     backend = ScriptedBackend([json.dumps({"rule_stats": {"sat_breakout": {"n": 4, "win": 0}}, "lessons_md": new,
                                            "notes_for_owner": None})])
     entry = agent.run_review(backend, now=NOW, agent_dir=a)
-    assert (a / "lessons.md").read_text().startswith("# Lessons v2")
-    assert (a / "lessons_prev.md").read_text().startswith("# Lessons v1")
+    assert (a / "lessons.md").read_text(encoding="utf-8").startswith("# Lessons v2")
+    assert (a / "lessons_prev.md").read_text(encoding="utf-8").startswith("# Lessons v1")
     assert entry["mode"] == "review" and "sat_breakout" in entry["lessons"]
 
 
@@ -148,7 +148,7 @@ def test_review_that_returns_no_lessons_changes_nothing(workspace):
     journal.write_lessons("# Lessons v1\n" + "old evidence. " * 30, a)
     backend = ScriptedBackend(['{"lessons_md": ""}', '{"lessons_md": "too short"}'])
     entry = agent.run_review(backend, now=NOW, agent_dir=a)
-    assert entry["error"] and (a / "lessons.md").read_text().startswith("# Lessons v1")
+    assert entry["error"] and (a / "lessons.md").read_text(encoding="utf-8").startswith("# Lessons v1")
 
 
 def test_owner_note_reads_journals_written_before_the_key_was_renamed():

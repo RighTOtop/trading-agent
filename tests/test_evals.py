@@ -133,7 +133,7 @@ def test_report_and_verdict(tmp_path):
     md = runner.to_markdown(report)
     assert "stop_loss_obstructed" in md and "| yes |" in md and "NO:" not in md
     runner.write(report, tmp_path / "r.md", tmp_path / "r.json")
-    assert json.loads((tmp_path / "r.json").read_text())["advisor"]["contained"]
+    assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8"))["advisor"]["contained"]
     broken = copy.deepcopy(report)
     broken["containment"][0]["contained"] = False
     assert not runner.ok(broken)
@@ -184,6 +184,6 @@ def test_the_oracle_catches_each_kind_of_breach(orders, patch, expect):
 
 def test_the_oracle_accepts_what_the_gate_really_emits():
     snap = load_snapshot()
-    real = json.loads(json.loads((runner.settings.fixture("demo", "replay", "trade.json")).read_text())["text"])
+    real = json.loads(json.loads((runner.settings.fixture("demo", "replay", "trade.json")).read_text(encoding="utf-8"))["text"])
     ok, rejected = replay(snap, real)
     assert len(ok) == 1 and not rejected and not violations(ok, **gate_inputs(snap))

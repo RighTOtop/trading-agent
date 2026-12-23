@@ -72,7 +72,7 @@ def test_report_files(tmp_path, capsys):
     rows = perf.read_csv(tmp_path / "out" / "performance.csv")
     assert [r["date"] for r in rows] == ["2026-01-02", "2026-01-05", "2026-02-03"] and rows[-1]["paper"] == 99.0
     assert rows[-1]["matched"] == 97.0 and rows[-1]["invested"] == 1.0
-    svg = (tmp_path / "out" / "performance.svg").read_text()
+    svg = (tmp_path / "out" / "performance.svg").read_text(encoding="utf-8")
     assert svg.startswith("<svg") and svg.count("<polyline") == 3 and "max drawdown" in svg and "<script" not in svg
     out = capsys.readouterr().out
     assert "-1.0%" in out and "gap to QQQ +2.00 points" in out

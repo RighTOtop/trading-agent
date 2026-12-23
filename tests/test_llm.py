@@ -77,7 +77,7 @@ def test_recording_then_replay_round_trip(tmp_path):
     live = ScriptedBackend(['{"orders": []}'])
     rec = RecordingBackend(live, tmp_path)
     assert complete_json(rec, "p", tag="scenario_1").data == {"orders": []}
-    saved = json.loads((tmp_path / "scenario_1.json").read_text())
+    saved = json.loads((tmp_path / "scenario_1.json").read_text(encoding="utf-8"))
     assert saved["text"] == '{"orders": []}' and saved["recorded_at"]
     replayed = complete_json(ReplayBackend(tmp_path), "p", tag="scenario_1")
     assert replayed.data == {"orders": []} and replayed.backend == "replay"
@@ -207,7 +207,7 @@ def test_alert_records_reset_time_and_throttles_notifications(workspace, monkeyp
 
 def test_claude_env_passes_only_the_claude_credentials(workspace, monkeypatch):
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
-    (workspace / ".env").write_text("FINNHUB_API_KEY=abc\nCLAUDE_CODE_OAUTH_TOKEN=tok\nFRED_API_KEY=def\n")
+    (workspace / ".env").write_text("FINNHUB_API_KEY=abc\nCLAUDE_CODE_OAUTH_TOKEN=tok\nFRED_API_KEY=def\n", encoding="utf-8")
     env = guard.claude_env()
     assert env["CLAUDE_CODE_OAUTH_TOKEN"] == "tok"
     assert "FINNHUB_API_KEY" not in env and "FRED_API_KEY" not in env
@@ -230,7 +230,7 @@ def test_a_second_workspace_can_use_the_first_one_s_secrets_file(workspace, tmp_
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
     main = tmp_path / "main"
     main.mkdir()
-    (main / ".env").write_text("CLAUDE_CODE_OAUTH_TOKEN=tok\nFINNHUB_API_KEY=abc\n")
+    (main / ".env").write_text("CLAUDE_CODE_OAUTH_TOKEN=tok\nFINNHUB_API_KEY=abc\n", encoding="utf-8")
     assert guard.claude_env().get("CLAUDE_CODE_OAUTH_TOKEN") != "tok"
     monkeypatch.setattr(settings, "ENV_FILE", main / ".env")
     env = guard.claude_env()

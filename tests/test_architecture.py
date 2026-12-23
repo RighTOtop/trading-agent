@@ -66,7 +66,7 @@ def test_the_paper_broker_pins_the_simulated_environment():
 @pytest.mark.parametrize("package", ["advisor", "brief", "evals", "llm"])
 def test_read_only_packages_never_import_the_broker_or_the_order_path(package):
     for p in (PKG / package).rglob("*.py"):
-        bad = {m for m in imports(p) if m.startswith("trading_agent.paper.broker") or m == "moomoo" and "OpenSecTradeContext" in p.read_text()}
+        bad = {m for m in imports(p) if m.startswith("trading_agent.paper.broker") or m == "moomoo" and "OpenSecTradeContext" in p.read_text(encoding="utf-8")}
         assert not bad, f"{p.relative_to(PKG)} imports {bad}"
 
 

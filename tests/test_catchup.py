@@ -65,4 +65,4 @@ def test_main_runs_each_due_job_once(workspace, monkeypatch):
     monkeypatch.setattr(catchup, "due", lambda now=None: list(state["jobs"]))
     monkeypatch.setattr(catchup, "run", lambda job: (ran.append(job), state["jobs"].remove(job)))
     assert catchup.main() == 0 and ran == ["trade", "brief"]
-    assert "due: ['trade', 'brief']" in (workspace / "live" / "catchup_log.txt").read_text()
+    assert "due: ['trade', 'brief']" in (workspace / "live" / "catchup_log.txt").read_text(encoding="utf-8")
