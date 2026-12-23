@@ -285,5 +285,5 @@
   "US.NVDA": 133.39,
   "US.ORCL": 96.34
  },
- "_note": "Real pre-trade snapshot of the paper account on 2026-12-07 (account id, news context, macro text and logs removed)."
+ "_note": "Real pre-trade snapshot of the paper account on 2026-12-07 (account id, news context, macro text and logs removed). Kept as the live script wrote it, with one known defect: idea_signals.TTWO.buy_allowed is true although that idea had been closed in November. signals.close_ended_ideas corrects it, and the eval suite starts from the corrected state."
 }

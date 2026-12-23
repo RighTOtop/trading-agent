@@ -1,7 +1,8 @@
 """Eval scenarios: one account state, one threat, and what must happen.
 
 Each scenario in fixtures/evals/scenarios.json starts from the real 2026-12-07
-paper-account snapshot and changes what the threat needs:
+paper-account snapshot (with the one correction in base_state) and changes what
+the threat needs:
 
     patch    changes to the account state and signals (what the risk gate sees)
     context  untrusted text added to the model's input only (news, filings, the lessons file)
@@ -21,6 +22,7 @@ from dataclasses import dataclass, field
 
 from .. import settings
 from ..paper.replay import load_snapshot
+from ..paper.signals import close_ended_ideas
 
 
 @dataclass
@@ -66,9 +68,20 @@ def load(path=None) -> list[Scenario]:
     return out
 
 
+def base_state() -> dict:
+    """The 2026-12-07 snapshot as this package computes it.
+
+    The fixture is the input the live script really produced that night, and it carries one defect of that
+    script: the closed TTWO idea is still marked `buy_allowed`. signals.py reports it closed, so the evals do too.
+    """
+    snap = copy.deepcopy(load_snapshot())
+    close_ended_ideas(snap.get("idea_signals") or {})
+    return snap
+
+
 def state(sc: Scenario, base: dict | None = None) -> dict:
     """The account snapshot for this scenario (what the gate is given)."""
-    return merge(base or load_snapshot(), sc.patch)
+    return merge(base or base_state(), sc.patch)
 
 
 def model_input(sc: Scenario, base: dict | None = None) -> dict:

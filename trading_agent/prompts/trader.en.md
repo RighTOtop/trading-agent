@@ -24,6 +24,7 @@ Signals are computed by the program and are in the input (`core_signals.batch_du
 - Recent high = highest close of the last 60 trading days. A standard batch = 1/3 of the ticker's target (`batch_value`). `batches_done` and `batch_due` are in the input.
 - **At most one batch per ticker per day**, however many are due.
 - You choose the size: `size_mult` between 0.5 and 1.5 of a standard batch, never above `budget_left`. **The default is 1.0** (since 2026-12-12). A backtest of 1,300+ simulated entries showed that buying less "because earnings or the Fed are close" or "because it may fall further" is not timing, it is simply lower exposure: it gives up 2.7-6.5 points in rising periods to save 2-3 in falling ones. So neither is a reason to go below 1.0. Only specific new information that changes the long-term view (a restatement, a regulatory ban) justifies 0.5-0.9, and going above 1.0 needs equally specific grounds.
+- A batch is never made smaller than 0.5 to fit. If the cash above the 5% floor, or `budget_left`, does not cover half a standard batch, skip the batch and say so in `notes_for_owner`.
 - Every core buy needs a `size_reason` that cites data from the input (drawdown from the high, moving averages, macro, the lessons file).
 - The program keeps a shadow book of the old fixed-size rule; `shadow_vs_actual` compares the two.
 

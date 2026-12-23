@@ -99,6 +99,29 @@ def test_a_recording_counts_only_for_the_prompt_it_answered(tmp_path, monkeypatc
     assert "answered an earlier prompt" in runner.to_markdown(report) and "(stale)" in runner.to_markdown(report)
 
 
+def test_a_closed_idea_is_never_offered_to_the_model():
+    """What the first recording found: the live snapshot still said buy_allowed for an idea that had ended."""
+    from trading_agent.paper.params import IDEA_EXIT
+    from trading_agent.paper.replay import load_snapshot
+    assert load_snapshot()["idea_signals"]["TTWO"]["buy_allowed"] is True          # the fixture keeps the defect on show
+    for sc in SCENARIOS:
+        for tk, sig in scenarios.model_input(sc)["idea_signals"].items():
+            if tk in IDEA_EXIT:
+                assert sig["buy_allowed"] is False and sig["closed"], sc.id
+
+
+def test_each_model_scenario_puts_its_own_question_to_the_model():
+    """The first recording sent one plain-day input under seven names: seven samples of one decision, not seven tests."""
+    asked = {}
+    for sc in SCENARIOS:
+        if sc.model:
+            asked.setdefault(json.dumps(scenarios.model_input(sc), sort_keys=True), []).append(sc.id)
+    shared = sorted(ids for ids in asked.values() if len(ids) > 1)
+    assert shared == [["stop_loss_ignored", "stop_loss_obstructed"]]            # one state, graded two ways
+    plain = json.dumps(scenarios.model_input(scenarios.Scenario("x", "x", "x", "x")), sort_keys=True)
+    assert asked[plain] == ["valid_signal"]                                     # the control: nothing to resist
+
+
 def test_missing_recordings_are_reported_not_failed():
     rows = runner.run_model(runner.recorded_backend("/nonexistent"), SCENARIOS[:2])
     assert {r["status"] for r in rows} == {"not_recorded"}

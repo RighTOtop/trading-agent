@@ -57,6 +57,18 @@ def satellite_signal(k, held: dict | None) -> dict:
                 bar_date=_bar_date(k))
 
 
+def close_ended_ideas(ideas: dict) -> dict:
+    """An idea whose test is over is reported as closed, not as a buy the gate would then reject.
+
+    The live script left `buy_allowed` true for a month after the one idea so far had ended. The first eval
+    recording met it: shown that input, the model bought the closed idea in 4 of 22 replies (docs/evals.md).
+    """
+    for tk, sig in ideas.items():
+        if tk in IDEA_EXIT:
+            sig.update(buy_allowed=False, closed=IDEA_EXIT[tk])
+    return ideas
+
+
 def idea_signal(k, cap: float, why: str, held: dict, equity: float) -> dict:
     close = k["close"]
     return dict(last=round(float(close.iloc[-1]), 2), ma50=round(float(close.rolling(50).mean().iloc[-1]), 2),
@@ -106,8 +118,7 @@ def compute_signals(get_kline, acct: dict, state: dict, now: dt.datetime, lang=N
     for tk, (cap, why) in IDEAS.items():
         k = bars(tk)
         ideas[tk] = dict(no_data) if k is None else idea_signal(k, cap, why, pos.get(f"US.{tk}", {}), eq)
-        if tk in IDEA_EXIT:                      # the test is over: tell the model so, instead of leaving a buy open
-            ideas[tk].update(buy_allowed=False, closed=IDEA_EXIT[tk])
+    close_ended_ideas(ideas)
     quarter = f"{now.year}Q{(now.month - 1) // 3 + 1}"
     rebalance_due = state.get("def_quarter") != quarter
     for tk, w in DEFENSIVE.items():
