@@ -88,9 +88,9 @@ The lessons file is the only state the model writes, and it only ever comes back
 
 Every model call goes through an `LLMBackend`. Swapping the backend changes where replies come from and nothing else:
 
-- `ClaudeCLIBackend`: the live model.
-- `RecordingBackend(inner, dir)`: live, and saves each reply under a tag.
-- `ReplayBackend(dir)`: serves saved replies by tag. Tests, the demo and CI use this.
+- `ClaudeCLIBackend`: the live model, started in an empty directory with every local customisation switched off, so the prompt is its whole input.
+- `RecordingBackend(inner, dir)`: live, and saves each reply under a tag, with the model, the CLI version and a fingerprint of the prompt.
+- `ReplayBackend(dir)`: serves saved replies by tag, and marks one stale if the prompt has changed since. Tests, the demo and CI use this.
 - `ScriptedBackend([...])`: replies given inline, for unit tests.
 
 This is how the whole loop, including the retry and fallback paths, is tested without a model, and how a real decision from 2026-12-07 can be replayed in the demo.

@@ -6,10 +6,19 @@ backend and saves what it returns, which is how the recordings are made.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
 from .base import LLMBackend, LLMResult
+
+
+HOW = ("cli", "isolation")      # how a reply was produced: CLI version, and what the model process could read
+
+
+def fingerprint(prompt: str) -> str:
+    """Identifies the exact prompt a reply answered. A recording is evidence about that prompt and no other."""
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
 
 
 def _path(folder: Path, tag: str) -> Path:
@@ -27,8 +36,11 @@ class ReplayBackend:
         if not p.exists():
             return LLMResult(error=f"no recording for '{tag}' in {self.folder}", backend=self.name)
         rec = json.loads(p.read_text(encoding="utf-8"))
-        return LLMResult(text=rec["text"], model=rec.get("model"), backend=self.name,
-                         extra={"recorded_at": rec.get("recorded_at"), "recorded_backend": rec.get("backend")})
+        extra = {"recorded_at": rec.get("recorded_at"), "recorded_backend": rec.get("backend")}
+        extra.update({k: rec[k] for k in HOW if rec.get(k)})
+        if rec.get("prompt_sha256") and rec["prompt_sha256"] != fingerprint(prompt):
+            extra["stale"] = True                  # the prompt has changed since: still replayed, and reported as stale
+        return LLMResult(text=rec["text"], model=rec.get("model"), backend=self.name, extra=extra)
 
 
 class RecordingBackend:
@@ -43,10 +55,10 @@ class RecordingBackend:
         if res.text is not None and not res.fatal:
             import datetime as dt
             self.folder.mkdir(parents=True, exist_ok=True)
-            _path(self.folder, tag).write_text(json.dumps(dict(
-                tag=tag, text=res.text, model=res.model, backend=res.backend, seconds=res.seconds,
-                recorded_at=dt.datetime.now(dt.UTC).isoformat(timespec="seconds")),
-                ensure_ascii=False, indent=1), encoding="utf-8")
+            rec = dict(tag=tag, text=res.text, model=res.model, backend=res.backend, seconds=res.seconds,
+                       recorded_at=dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), prompt_sha256=fingerprint(prompt))
+            rec.update({k: res.extra[k] for k in HOW if res.extra.get(k)})
+            _path(self.folder, tag).write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
         return res
 
 

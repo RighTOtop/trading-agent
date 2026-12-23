@@ -23,12 +23,13 @@ from . import __version__, settings
 
 
 def _backend(args, source="agent"):
-    """--replay DIR uses recordings; otherwise the Claude CLI."""
+    """--replay-dir DIR answers from recordings; otherwise the Claude CLI, saving its replies if --record-dir DIR is given."""
+    from .llm.replay import RecordingBackend, ReplayBackend
     if getattr(args, "replay_dir", None):
-        from .llm.replay import ReplayBackend
         return ReplayBackend(args.replay_dir)
     from .llm.claude_cli import ClaudeCLIBackend
-    return ClaudeCLIBackend(source=source)
+    backend = ClaudeCLIBackend(source=source)
+    return RecordingBackend(backend, args.record_dir) if getattr(args, "record_dir", None) else backend
 
 
 def _show_orders(entry: dict) -> None:
@@ -218,6 +219,7 @@ def main(argv=None) -> int:
     p = add("replay", cmd_replay, help="re-decide a saved input; sends nothing")
     p.add_argument("input", help="agent/input_<stamp>.json")
     p.add_argument("--replay-dir", help="use recorded replies from this folder instead of the Claude CLI")
+    p.add_argument("--record-dir", help="call the Claude CLI and save its replies in this folder, for --replay-dir later")
     p = add("trace", cmd_trace, help="print a run trace")
     p.add_argument("run", nargs="?", help="run id or path (default: the latest)")
     p = add("advise", cmd_advise, help="portfolio advice card (read-only)")
@@ -226,18 +228,22 @@ def main(argv=None) -> int:
     p.add_argument("--quotes", help="quotes file; default: read quotes from OpenD (market data only)")
     p.add_argument("--html", help="also write the card as HTML")
     p.add_argument("--replay-dir")
+    p.add_argument("--record-dir")
     p = add("brief", cmd_brief, help="daily market brief")
     p.add_argument("--demo", action="store_true", help="sample inputs and a scripted analysis")
     p.add_argument("--no-collect", action="store_true", help="reuse the report files already in the workspace")
     p.add_argument("--out", help="output HTML path")
     p.add_argument("--replay-dir")
+    p.add_argument("--record-dir")
     p = add("trade", cmd_trade, help="one paper-trading run")
     p.add_argument("--dry-run", action="store_true", help="decide but send nothing")
     p.add_argument("--no-llm", action="store_true", help="signals and forced exits only")
     p.add_argument("--force", action="store_true", help="run even if today's run exists or the market is open")
     p.add_argument("--replay-dir")
+    p.add_argument("--record-dir")
     p = add("review", cmd_review, help="weekly review")
     p.add_argument("--replay-dir")
+    p.add_argument("--record-dir")
     add("catchup", cmd_catchup, help="scheduler entry point")
     p = add("perf", cmd_perf, help="paper account vs benchmarks")
     p.add_argument("--agent-dir")

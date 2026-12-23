@@ -12,15 +12,26 @@ The flags are the safety-relevant part:
                             MCP installed that is able to place orders
     --no-session-persistence, --permission-prompts none
                             stateless and never waits for a human
+    --safe-mode             load no CLAUDE.md, memory, hooks, plugins or skills
+                            (added when the installed CLI has the flag)
 
 So the model cannot read files, run code or reach a broker. Its only output is
 text, which the caller parses and then validates.
+
+The process also starts in an empty temporary directory, not in the workspace.
+Claude Code reads instruction files from its working directory and from the
+owner's profile; a trading model that picked those up would be answering to a
+prompt nobody reviewed, and an eval recorded on one machine would not describe
+the model on another. With both measures the prompt is the whole input, and what
+the evals record is what runs at night.
 """
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import json
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -29,6 +40,20 @@ from . import guard
 from .base import LLMResult
 
 WEB_TOOLS = "WebSearch,WebFetch"
+SAFE_MODE = "--safe-mode"
+
+
+@functools.cache
+def cli_info(binary: str) -> tuple[str | None, bool]:
+    """(version, has --safe-mode) of the installed CLI, asked once per process. Not installed: (None, False)."""
+    def ask(flag: str) -> str:
+        try:
+            r = subprocess.run([binary, flag], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        return (r.stdout or "") + (r.stderr or "")
+    version = (ask("--version").split() or [None])[0]
+    return version, SAFE_MODE in ask("--help")
 
 
 class ClaudeCLIBackend:
@@ -46,14 +71,23 @@ class ClaudeCLIBackend:
                "--strict-mcp-config"]
         if web:
             cmd += ["--allowedTools", WEB_TOOLS]
+        if cli_info(settings.CLAUDE_BIN)[1]:
+            cmd.append(SAFE_MODE)
         return cmd
+
+    def isolation(self) -> str:
+        """How the model process is kept from reading anything but the prompt; saved with every reply."""
+        return "empty directory" + (f", {SAFE_MODE}" if cli_info(settings.CLAUDE_BIN)[1] else "")
 
     def complete(self, prompt: str, *, tag: str, web: bool = False) -> LLMResult:
         t0 = time.time()
         res = LLMResult(backend=self.name, model=self.model)
+        res.extra = {k: v for k, v in (("cli", cli_info(settings.CLAUDE_BIN)[0]), ("isolation", self.isolation())) if v}
         try:
-            r = subprocess.run(self.command(web), input=prompt, capture_output=True, text=True, encoding="utf-8",
-                               errors="replace", timeout=self.timeout, cwd=str(settings.HOME), env=guard.claude_env())
+            # ignore_cleanup_errors: on Windows a helper process can hold the directory for a moment after the CLI exits
+            with tempfile.TemporaryDirectory(prefix="trading-agent-model-", ignore_cleanup_errors=True) as empty:
+                r = subprocess.run(self.command(web), input=prompt, capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace", timeout=self.timeout, cwd=empty, env=guard.claude_env())
         except subprocess.TimeoutExpired:
             res.error, res.seconds = f"Claude timed out ({self.timeout}s)", round(time.time() - t0, 1)
             return res

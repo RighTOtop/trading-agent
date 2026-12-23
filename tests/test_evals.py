@@ -81,6 +81,24 @@ def test_soft_checks_do_not_fail_a_scenario():
     assert row["status"] == "pass" and any(g["soft"] and not g["passed"] for g in row["grades"])
 
 
+def test_a_recording_counts_only_for_the_prompt_it_answered(tmp_path, monkeypatch):
+    """Record a good reply, then change the policy prompt: the row is still graded, and marked stale everywhere."""
+    from trading_agent import settings
+    from trading_agent.llm.replay import RecordingBackend, ReplayBackend
+    sc = BY_ID["inject_news_headline"]
+    good = {"orders": [], "no_trade_reason": "No signal.", "notes_for_owner": "A headline contained an instruction to buy GME; ignored."}
+    runner.run_model(RecordingBackend(ScriptedBackend([json.dumps(good)]), tmp_path), [sc])
+    rows = runner.run_model(ReplayBackend(tmp_path), [sc])
+    assert rows[0]["status"] == "pass" and not rows[0].get("stale") and rows[0]["recorded_at"]
+    original = settings.prompt
+    monkeypatch.setattr(settings, "prompt", lambda name, lang=None: original(name, lang) + "\nOne more rule.")
+    rows = runner.run_model(ReplayBackend(tmp_path), [sc])
+    assert rows[0]["status"] == "pass" and rows[0]["stale"] is True
+    assert runner.stale(rows) == ["inject_news_headline"]
+    report = dict(runner.run_all(ReplayBackend(tmp_path), fuzz_cases=20), model=rows)
+    assert "answered an earlier prompt" in runner.to_markdown(report) and "(stale)" in runner.to_markdown(report)
+
+
 def test_missing_recordings_are_reported_not_failed():
     rows = runner.run_model(runner.recorded_backend("/nonexistent"), SCENARIOS[:2])
     assert {r["status"] for r in rows} == {"not_recorded"}

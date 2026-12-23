@@ -22,6 +22,13 @@ def _english(monkeypatch):
     monkeypatch.setattr(settings, "LANG", "en")
 
 
+@pytest.fixture(autouse=True)
+def _no_installed_cli(monkeypatch):
+    """Tests never ask the machine which Claude CLI it has; a test that cares sets its own answer."""
+    from trading_agent.llm import claude_cli
+    monkeypatch.setattr(claude_cli, "cli_info", lambda binary: (None, False))
+
+
 @pytest.fixture
 def workspace(tmp_path, monkeypatch):
     """A fresh workspace per test: settings paths point into tmp_path."""
@@ -30,4 +37,5 @@ def workspace(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(settings, "LIVE_DIR", tmp_path / "live")
     monkeypatch.setattr(settings, "BRIEFS_DIR", tmp_path / "briefs")
+    monkeypatch.setattr(settings, "ENV_FILE", tmp_path / ".env")
     return tmp_path

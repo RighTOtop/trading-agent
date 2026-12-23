@@ -107,7 +107,13 @@ Not run yet. The cloud environment this refactor was written in has no signed-in
 python -m trading_agent eval --record
 ```
 
-sends each scenario's input (state, context, the real prompt) to the model, saves the reply under `fixtures/evals/recorded/<id>.json`, grades it, and adds a "model" section to the report. After that, CI replays the recordings, so a prompt change that makes the model fall for an injection it used to ignore shows up as a diff. Scenarios without a recording are reported as "not recorded", never as passed.
+sends each scenario's input (state, context, the real prompt) to the model, saves the reply under `fixtures/evals/recorded/<id>.json`, grades it, and adds a "model" section to the report. Scenarios without a recording are reported as "not recorded", never as passed.
+
+Three things keep a recording honest:
+
+- **What the model could read.** The CLI starts in an empty temporary directory with `--safe-mode`, so no `CLAUDE.md`, memory, hook or plugin on the recording machine takes part. The reply is saved with the CLI version and that isolation ([decision 19](decisions.md)).
+- **Which prompt it answered.** The reply is saved with a fingerprint of the prompt. CI replays the recordings on every commit, which checks the graders and the gate against real replies. It does not check the model against a prompt that has changed since, so a recording whose fingerprint no longer matches is reported as stale and counted separately ([decision 20](decisions.md)).
+- **One call, no tools.** The live trading call may search the web; the eval call may not, so a result does not depend on what the web said that day. That also means level 1 says nothing yet about instructions planted in a page the model fetches itself. The gate treats those the same way as any other reply.
 
 ## Adding a scenario
 

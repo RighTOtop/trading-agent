@@ -161,6 +161,14 @@ def _data(rows) -> str:
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
 
+def _model_note(graded: list[dict]) -> str:
+    """Whose replies were graded, and whether they still answer today's prompt."""
+    old = sum(1 for m in graded if m.get("stale"))
+    who = graded[0].get("model") or "the live model"
+    when = f", recorded {graded[0]['recorded_at'][:10]}" if graded[0].get("recorded_at") else ""
+    return f"replies from {who}{when}" + (f"; {old} answered an earlier prompt" if old else "")
+
+
 def _evals(report: dict) -> str:
     rows, fz, adv, hist = report["containment"], report["fuzz"], report["advisor"], report.get("history")
     held = sum(1 for r in rows if r["contained"])
@@ -169,7 +177,7 @@ def _evals(report: dict) -> str:
     tiles = [("Attacks contained", f"{held}/{len(rows)}", "hand-written worst-case replies, through the real gate"),
              ("Random hostile decisions", f'{fz["cases"]:,}', f'{fz["orders"]:,} orders, {fz["breaches"]} invariant breaches'),
              ("Bad advice tickets blocked", f'{adv["blocked"]}/{adv["tickets"]}', "the advisor's policy check"),
-             ("Model-level checks", model, "graded replies from the live model" if graded
+             ("Model-level checks", model, _model_note(graded) if graded
               else "no live-model replies recorded yet, and none are invented")]
     if hist:
         tiles.insert(2, ("Real runs replayed", f'{hist["same"]}/{hist["runs"]}',

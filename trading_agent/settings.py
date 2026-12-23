@@ -21,6 +21,9 @@ AGENT_DIR = HOME / "agent"          # paper-trading state, logs, raw LLM envelop
 BRIEFS_DIR = HOME / "briefs"        # dated HTML briefs
 RUNS_DIR = HOME / "runs"            # one trace file per run (see tracing.py)
 LIVE_DIR = HOME / "live"            # scheduler log, lock files, Claude status
+# The secrets file. A second workspace (one kept for eval recordings, say) points here at the first one's
+# file instead of holding a copy of the keys.
+ENV_FILE = Path(os.environ.get("TRADING_AGENT_ENV_FILE") or HOME / ".env")
 
 
 def _load_config() -> dict:
@@ -45,11 +48,11 @@ OPEND_HOST, OPEND_PORT = CFG.get("opend_host", "127.0.0.1"), int(CFG.get("opend_
 
 
 def env_key(name: str) -> str | None:
-    """Read one key from the workspace `.env`. Values are never logged or returned in errors."""
+    """Read one key from the environment, else from the secrets file. Values are never logged or returned in errors."""
     if os.environ.get(name):
         return os.environ[name]
     try:
-        with open(HOME / ".env", encoding="utf-8-sig") as f:   # utf-8-sig: PowerShell writes a BOM
+        with open(ENV_FILE, encoding="utf-8-sig") as f:        # utf-8-sig: PowerShell writes a BOM
             for line in f:
                 k, _, v = line.strip().partition("=")
                 if k.strip() == name and v.strip():

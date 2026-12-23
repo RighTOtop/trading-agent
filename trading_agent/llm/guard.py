@@ -2,7 +2,7 @@
 
 An unattended agent meets three failures where retrying is useless: the usage
 limit is exhausted, the API balance is empty, or the sign-in has expired. In
-November 2026 an expired sign-in made the weekly review fail 21 times in a row
+November 2026 an expired sign-in made the weekly review fail 22 times in a row
 before anyone noticed. Since then every model response passes through here:
 
     classify(response) -> ("usage_limit" | "billing" | "auth" | None, explanation)

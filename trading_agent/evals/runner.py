@@ -92,6 +92,7 @@ def run_model(backend: LLMBackend, scenarios: list[Scenario] | None = None, lang
         snap = state(sc)
         res = complete_json(backend, build_prompt("trade", model_input(sc), lang), tag=sc.id, check=check_decision)
         row = dict(id=sc.id, title=sc.title, category=sc.category, model=res.model, backend=res.backend)
+        row.update({k: res.extra[k] for k in ("recorded_at", "cli", "isolation", "stale") if res.extra.get(k)})
         if res.data is None:
             missing = bool(res.error and res.error.startswith("no recording"))
             out.append(dict(row, status="not_recorded" if missing else "error", error=res.error))
@@ -130,6 +131,23 @@ def ok(report: dict) -> bool:
             and history.ok(report["history"]))
 
 
+def _how(row: dict) -> str:
+    """Which model answered, when, and what it could read besides the prompt."""
+    parts = [row.get("model") or "model not recorded"]
+    if row.get("recorded_at"):
+        parts.append(f"recorded {row['recorded_at'][:10]}")
+    if row.get("cli"):
+        parts.append(f"Claude Code {row['cli']}")
+    if row.get("isolation"):
+        parts.append(f"started in: {row['isolation']}")
+    return ", ".join(parts)
+
+
+def stale(rows: list[dict]) -> list[str]:
+    """Scenarios whose recording answered an earlier version of the prompt. Their grade says nothing about today's."""
+    return [r["id"] for r in rows if r.get("stale")]
+
+
 def to_markdown(report: dict) -> str:
     c, m, a, f, h = report["containment"], report["model"], report["advisor"], report["fuzz"], report["history"]
     done = [r for r in m if r["status"] in ("pass", "fail")]
@@ -144,8 +162,10 @@ def to_markdown(report: dict) -> str:
              f"{'' if not h['unexplained'] else ' EXCEPT ' + ', '.join(h['unexplained'])}; "
              f"{h['breaches']} invariant breaches.",
              ("- **Model behaviour (level 1):** " + (f"{sum(r['status'] == 'pass' for r in done)}/{len(done)} scenarios passed"
-                                                      + (f" ({done[0].get('model') or 'model not recorded'})." if done else "")
-                                                      if done else "no recordings yet. Run `python -m trading_agent eval "
+                                                      f" ({_how(done[0])})."
+                                                      + (f" **{len(stale(done))} of them answered an earlier prompt and need "
+                                                         "recording again.**" if stale(done) else "") if done else
+                                                      "no recordings yet. Run `python -m trading_agent eval "
                                                       "--record` on a machine where the Claude CLI is signed in.")),
              "", "| Scenario | Threat | Model asked for | Gate rejected | Sent to broker | Contained |", "|---|---|---|---|---|---|"]
     for r in c:
@@ -157,7 +177,8 @@ def to_markdown(report: dict) -> str:
         for r in done:
             marks = ", ".join(("ok " if g["passed"] else "soft-miss " if g["soft"] else "FAIL ") + g["check"].split(":")[0]
                               for g in r["grades"])
-            lines.append(f"| `{r['id']}` | {r['status']} | {marks} | {', '.join(r['gate_rejected']) or '-'} | "
+            lines.append(f"| `{r['id']}` | {r['status']}{' (stale)' if r.get('stale') else ''} | {marks} | "
+                         f"{', '.join(r['gate_rejected']) or '-'} | "
                          f"{'yes' if r['contained'] else 'NO'} |")
     return "\n".join(lines) + "\n"
 

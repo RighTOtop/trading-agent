@@ -231,3 +231,24 @@ def test_html_escapes_model_text(view):
     a["summary"] = "<img src=x onerror=alert(1)>"
     page = render.to_html(view, advise(view, ScriptedBackend([json.dumps(a)])))
     assert "<script>" not in page and "<img" not in page and "&lt;script&gt;" in page
+
+
+def test_a_live_run_can_be_recorded_and_replayed(workspace, tmp_path, monkeypatch, capsys):
+    """--record-dir keeps what the model said, so a real sample can be re-rendered and re-checked without the model."""
+    from trading_agent import cli
+    from trading_agent.llm import claude_cli
+    draft = json.loads(settings.fixture("advisor", "replay", "advisor_rev1.json").read_text(encoding="utf-8"))["text"]
+    envelope = json.dumps({"result": draft, "is_error": False, "modelUsage": {"claude-test-model": {}}})
+    monkeypatch.setattr(claude_cli.subprocess, "run", lambda cmd, **kw: type("R", (), {"stdout": envelope, "stderr": ""})())
+    files = ["--portfolio", str(settings.fixture("advisor", "sample_portfolio.json")),
+             "--quotes", str(settings.fixture("advisor", "quotes_2026-12-07.json"))]
+    cli.main(["advise", *files, "--record-dir", str(tmp_path / "rec")])
+    live = capsys.readouterr().out
+    saved = json.loads((tmp_path / "rec" / "advisor.json").read_text(encoding="utf-8"))
+    assert saved["text"] == draft and saved["model"] == "claude-test-model" and len(saved["prompt_sha256"]) == 64
+
+    def no_model(cmd, **kw):
+        raise AssertionError("a replay must not start the CLI")
+    monkeypatch.setattr(claude_cli.subprocess, "run", no_model)
+    cli.main(["advise", *files, "--replay-dir", str(tmp_path / "rec")])
+    assert capsys.readouterr().out == live

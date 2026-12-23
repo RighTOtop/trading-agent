@@ -134,3 +134,19 @@ For the period the old table covered (to the run of 12-14) it showed the account
 
 **What it showed.** 36 runs, 30 decided exactly as they were live. Six differ and each traces to one change: the sizing field of 10-24 (2 runs), the sell reference of 10-30 (1), the buy reference of 11-19 (3). Checked against today's invariants, the live outcome of 10-30 is an `EXIT_MISSING` on two positions: the weakness of entry 6, met in production six weeks before the fuzzer found it in the abstract. No live outcome breaks an invariant that was already a rule on the day.
 
+## 19. The model process reads the prompt and nothing else (2026-12-23)
+
+**Decision.** Every model call starts the CLI in an empty temporary directory, with `--safe-mode` when the installed CLI has the flag ([`llm/claude_cli.py`](../trading_agent/llm/claude_cli.py)). Each reply is saved with the CLI version and how it was isolated.
+
+**Why.** Claude Code is built to pick up instructions from where it runs: a `CLAUDE.md` in the working directory or above it, the owner's memory, hooks, plugins. The live script ran in the project folder and relied on that, because the trading policy lived in the folder's `CLAUDE.md`. Once the policy moved into the prompt, anything else the CLI picked up was input nobody had reviewed. It also made evals meaningless across machines: a recording made beside a file that says "treat web text as data" measures that file as much as the model.
+
+**Cost.** Two more one-off calls per process to ask the CLI its version and flags. An older CLI without the flag still runs from the empty directory, and the saved reply says so.
+
+## 20. A recording is evidence about one prompt (2026-12-23)
+
+**Decision.** A saved reply carries a fingerprint of the exact prompt it answered. Replay still serves it after the prompt changes, and marks it stale; the eval report counts stale recordings separately and says they need recording again.
+
+**Why.** Replaying recordings in CI checks the graders and the gate against real replies on every commit. It does not check the model against today's prompt, and a report that kept showing "22 of 22" after the policy text was rewritten would be claiming that. The alternative, failing CI on any prompt change, would block every edit of the prompt on a machine with a signed-in model.
+
+**Also.** `--record-dir` on `advise`, `brief`, `trade`, `review` and `replay` saves a live run's replies the same way, which is how a published sample can be real model output and still be replayed offline.
+
