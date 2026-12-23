@@ -9,7 +9,7 @@ House rules for the file, enforced by the review prompt:
 - Tables and evidence are kept when the file is shortened (12 KB cap; the previous version is saved).
 - Every finding states its sample size and its limits.
 
-The stock lists were chosen with hindsight, so every backtest figure below is useful for comparing variants, not as an expected return. The scripts for the October studies are in [`backtests/`](../backtests); the December studies were run on the live machine and their scripts are not in this repository yet.
+The stock lists were chosen with hindsight, so every backtest figure below is useful for comparing variants, not as an expected return. The scripts for the October studies and for the two main December ones (failed breakouts, `backtest_margin.py`; batch sizing, `backtest_sizing.py`) are in [`backtests/`](../backtests). The December pair was ported from the live machine with its text translated; on the same input the port and the original produce identical trades and figures. The smaller December comparisons were one-off scripts and are not in this repository.
 
 ## From backtests
 
