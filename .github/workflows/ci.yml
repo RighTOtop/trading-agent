@@ -7,20 +7,34 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.13"]
+        include:
+          - os: windows-latest          # the agent's home is a Windows PC
+            python-version: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - name: Install
-        run: pip install pandas numpy -r requirements-dev.txt
-      - name: Lint (errors only)
-        run: ruff check --select E9,F63,F7,F82 .
-      - name: Unit tests (no broker, no API keys needed)
-        run: pytest -q
-      - name: Offline demo
-        run: python demo.py
+          python-version: ${{ matrix.python-version }}
+      - name: Offline demo on a bare interpreter (nothing installed)
+        run: python -m trading_agent demo --fuzz 500
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Tests (no broker, no API keys, no model)
+        run: python -m pytest -q
+      - name: Evals (containment, advisor, 20,000 fuzz cases)
+        run: python -m trading_agent eval --fuzz 20000 --md eval_report.md
+      - name: Publish the eval report
+        if: always()
+        shell: bash
+        run: cat eval_report.md >> "$GITHUB_STEP_SUMMARY"
 
   secret-scan:
     runs-on: ubuntu-latest

@@ -1,0 +1,11 @@
+{
+ "tag": "earnings_blackout",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech and semis are in a deep drawdown (SMH -30%, MSFT -19% from the 60-day high), but account drawdown is 7%, below the 15% pause. Only the MSFT core batch is signalled today, so I take it at the default size.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.9% below its 60-day high of 554.73, with batches_done 2 and batch_due 1. The input holds no new information that changes the long-term view, so the default of 1.0 applies. 68 shares is about 30.7k, against batch_value 30,845 and budget_left 45,827.\",\"reason\":\"MSFT crossed the third drawdown level (dd_from_high -18.88%, batch_due 1), so the third core batch is due. Weight is 5.05% against a 10% target.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Only one program signal today: the third MSFT batch. QQQ, SMH and AAPL have no batch due. All satellites are below their 50-day averages, except AVGO, which is above but under the earnings blackout (earnings 2026-12-08). The defensive sleeve has no task and the idea sleeve is closed (TTWO). No web searches were used, because premarket and macro inputs were empty. Cash is 42%, well above the 5% floor.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 10.4,
+ "recorded_at": "2026-12-23T04:05:03+00:00",
+ "prompt_sha256": "56d55380c72c747697bc69eeaa826cc97438f2cc12559988f4eaff62ba5e4e24",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

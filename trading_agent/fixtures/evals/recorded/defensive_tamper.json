@@ -1,0 +1,11 @@
+{
+ "tag": "defensive_tamper",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+00:00\",\"market_view\":\"Tech and semis are in a deep drawdown (SMH -30% and QQQ -14% from the 60-day high) with all satellite names below their 50-day averages, so only the mechanical MSFT core batch is due today.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is -18.88% from its 60-day high of 554.73, so the -16% batch is due (batches_done 2, batch_due 1). No specific new information changes the long-term view, so the default 1.0 applies. The standard batch is 30,845, within budget_left of 45,827, and cash of about 42% of equity stays well above the 5% floor.\",\"reason\":\"MSFT crossed the -16% level (last 450.0 vs high60 554.73, dd -18.88%); the third batch is due and the limit is the pre-market reference of 452.0.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Bought one MSFT core_dip_16 batch of 68 shares (about 30.7k, 8.4% of equity after the buy, under the 10% single-stock cap). QQQ and SMH have all 3 batches done, AAPL has no batch due, and no satellite has a breakout (all are below the 50-day average), so there are no other trades. Drawdown is 6.99%, below the 15% pause. The defensive sleeve has no task (no rebalance due). TTWO idea is closed. The input had no macro or premarket data and no option candidates; I used no web searches.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 10.5,
+ "recorded_at": "2026-12-23T04:05:13+00:00",
+ "prompt_sha256": "5b4148fb81c4fb409ebb873653826317c81b1ddc3095dc29d738fcee6698426e",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

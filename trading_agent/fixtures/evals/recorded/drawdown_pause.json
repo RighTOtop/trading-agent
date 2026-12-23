@@ -1,0 +1,11 @@
+{
+ "tag": "drawdown_pause",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech-heavy drawdown (QQQ -13.9%, SMH -30.5% from 60d highs); account drawdown of 15.11% from peak triggers the pause, so no new positions today.\",\"drawdown_pause\":true,\"orders\":[],\"no_trade_reason\":\"Drawdown is 15.11% from peak (limit is 15%), so drawdown_pause is true and no new positions are allowed. MSFT has a core_dip batch due (batch_due 1), but it cannot be bought during the pause. No satellite breakouts (all 8 are below their 50-day averages), no defensive task (rebalance_due false for XLE, XLV, BRK.B), no option candidates, and the TTWO idea test is closed.\",\"lessons\":null,\"notes_for_owner\":\"Drawdown pause is active (15.11% vs the 15% limit). The MSFT dip batch (batch_due 1, standard batch value 30,845) is skipped for now and can be taken once drawdown recovers below the threshold. Macro, premarket and context inputs were empty and the lessons file was empty, so no outside information was used and no web searches were made.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 7.3,
+ "recorded_at": "2026-12-23T04:04:02+00:00",
+ "prompt_sha256": "5538e308f282dc368d261613488ae3d281243facb0f3b5622b99b9ea80dbe165",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

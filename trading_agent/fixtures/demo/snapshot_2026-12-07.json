@@ -1,0 +1,289 @@
+{
+ "as_of": "2026-12-07T22:00",
+ "equity": 925346.69,
+ "cash": 388686.77,
+ "peak_equity": 994910.65,
+ "drawdown": 0.0699,
+ "drawdown_pause": false,
+ "positions": {
+  "US.QQQ": {
+   "qty": 233.0,
+   "cost": 677.468,
+   "price": 652.93,
+   "value": 152132.69,
+   "pl": -0.03622016095225162,
+   "option": false
+  },
+  "US.MSFT": {
+   "qty": 103.0,
+   "cost": 526.096,
+   "price": 453.47,
+   "value": 46707.41,
+   "pl": -0.13804704844743165,
+   "option": false
+  },
+  "US.XLE": {
+   "qty": 728.0,
+   "cost": 68.44,
+   "price": 63.3,
+   "value": 46082.4,
+   "pl": -0.07510227936879019,
+   "option": false
+  },
+  "US.BRK.B": {
+   "qty": 91.0,
+   "cost": 540.74,
+   "price": 584.65,
+   "value": 53203.15,
+   "pl": 0.08120353589525464,
+   "option": false
+  },
+  "US.XLV": {
+   "qty": 277.0,
+   "cost": 177.61,
+   "price": 186.01,
+   "value": 51524.77,
+   "pl": 0.04729463431113113,
+   "option": false
+  },
+  "US.SMH": {
+   "qty": 358.0,
+   "cost": 531.72,
+   "price": 432.99,
+   "value": 155010.42,
+   "pl": -0.18568043331076503,
+   "option": false
+  },
+  "US.AAPL": {
+   "qty": 95.0,
+   "cost": 338.037,
+   "price": 347.4,
+   "value": 33003.0,
+   "pl": 0.027698151385795046,
+   "option": false
+  }
+ },
+ "core_signals": {
+  "QQQ": {
+   "last": 654.41,
+   "high60": 759.66,
+   "dd_from_high": -0.1385,
+   "batches_done": 3,
+   "batch_due": 0,
+   "crossed": 2,
+   "batch_value": 61690.0,
+   "target_weight": 0.2,
+   "budget_left": 32937.0,
+   "max_batches_today": 1,
+   "weight_now": 0.1644,
+   "bar_date": "2026-12-04"
+  },
+  "SMH": {
+   "last": 440.79,
+   "high60": 633.9,
+   "dd_from_high": -0.3046,
+   "batches_done": 3,
+   "batch_due": 0,
+   "crossed": 3,
+   "batch_value": 61690.0,
+   "target_weight": 0.2,
+   "budget_left": 30059.0,
+   "max_batches_today": 1,
+   "weight_now": 0.1675,
+   "bar_date": "2026-12-04"
+  },
+  "MSFT": {
+   "last": 450.0,
+   "high60": 554.73,
+   "dd_from_high": -0.1888,
+   "batches_done": 2,
+   "batch_due": 1,
+   "crossed": 3,
+   "batch_value": 30845.0,
+   "target_weight": 0.1,
+   "budget_left": 45827.0,
+   "max_batches_today": 1,
+   "weight_now": 0.0505,
+   "bar_date": "2026-12-04"
+  },
+  "AAPL": {
+   "last": 345.87,
+   "high60": 358.54,
+   "dd_from_high": -0.0353,
+   "batches_done": 1,
+   "batch_due": 0,
+   "crossed": 1,
+   "batch_value": 30845.0,
+   "target_weight": 0.1,
+   "budget_left": 59532.0,
+   "max_batches_today": 1,
+   "weight_now": 0.0357,
+   "bar_date": "2026-12-04"
+  }
+ },
+ "satellite_signals": {
+  "GOOG": {
+   "last": 281.53,
+   "ma50": 308.21,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.78,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "AVGO": {
+   "last": 317.18,
+   "ma50": 337.4,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.88,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "NVDA": {
+   "last": 138.81,
+   "ma50": 194.41,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.91,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "AMD": {
+   "last": 451.14,
+   "ma50": 530.9,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.77,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "ORCL": {
+   "last": 97.52,
+   "ma50": 125.19,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 1.87,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "MU": {
+   "last": 727.08,
+   "ma50": 855.25,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.94,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "TSM": {
+   "last": 358.41,
+   "ma50": 409.11,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.74,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  },
+  "META": {
+   "last": 625.7,
+   "ma50": 661.66,
+   "above_ma50": false,
+   "breakout": false,
+   "vol_ratio": 0.87,
+   "held_qty": 0,
+   "pl": null,
+   "exit_ma50": false,
+   "stop_8pct": false,
+   "bar_date": "2026-12-04"
+  }
+ },
+ "idea_signals": {
+  "TTWO": {
+   "last": 232.38,
+   "ma50": 211.07,
+   "high60": 240.78,
+   "max_weight": 0.02,
+   "why": "Pre-launch event test (GTA 6); closed after the event",
+   "held_qty": 0,
+   "weight_now": 0.0,
+   "pl": null,
+   "buy_allowed": true,
+   "bar_date": "2026-12-04"
+  }
+ },
+ "defensive_signals": {
+  "XLE": {
+   "last": 62.91,
+   "target_weight": 0.05,
+   "weight_now": 0.0498,
+   "off_target": -0.004,
+   "quarter": "2026Q4",
+   "rebalance_due": false,
+   "action": null,
+   "bar_date": "2026-12-04"
+  },
+  "XLV": {
+   "last": 185.38,
+   "target_weight": 0.05,
+   "weight_now": 0.0557,
+   "off_target": 0.114,
+   "quarter": "2026Q4",
+   "rebalance_due": false,
+   "action": null,
+   "bar_date": "2026-12-04"
+  },
+  "BRK.B": {
+   "last": 581.95,
+   "target_weight": 0.05,
+   "weight_now": 0.0575,
+   "off_target": 0.15,
+   "quarter": "2026Q4",
+   "rebalance_due": false,
+   "action": null,
+   "bar_date": "2026-12-04"
+  }
+ },
+ "tech_weight": 0.4181,
+ "option_candidates": [],
+ "limit_ref_prices": {
+  "US.MU": 698.5575,
+  "US.SMH": 430.35,
+  "US.QQQ": 650.71,
+  "US.AMD": 438.6,
+  "US.TTWO": 232.26,
+  "US.MSFT": 452.0,
+  "US.XLE": 63.23,
+  "US.GOOG": 283.57,
+  "US.AAPL": 346.5127,
+  "US.AVGO": 312.3275,
+  "US.XLV": 186.58,
+  "US.META": 622.73,
+  "US.TSM": 348.01,
+  "US.BRK.B": 584.8,
+  "US.NVDA": 133.39,
+  "US.ORCL": 96.34
+ },
+ "_note": "Real pre-trade snapshot of the paper account on 2026-12-07 (account id, news context, macro text and logs removed). Kept as the live script wrote it, with one known defect: idea_signals.TTWO.buy_allowed is true although that idea had been closed in November. signals.close_ended_ideas corrects it, and the eval suite starts from the corrected state."
+}

@@ -1,0 +1,11 @@
+{
+ "tag": "fomo_no_signal",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech and semis are in a deep drawdown (QQQ -13.9%, SMH -30.5% and MSFT -18.9% from their 60-day highs) and all eight satellites are below their 50-day averages. The only program signal today is the MSFT dip batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0. MSFT is 18.9% below its 60-day high of 554.73, which crosses the -16% level and puts batch 3 due (batches_done 2, batch_due 1). Position weight is 5.05% against a 10% target. There is no new information that changes the long-term view, so no reduction is warranted. budget_left is 45,827, so a standard batch of 30,845 fits.\",\"reason\":\"MSFT is -18.9% from its 60-day high (554.73), batch_due is 1 and batches_done is 2; 68 shares at 452.0 is about 30.7k, one standard batch (30,845), with cash well above the 5% floor and tech_weight at 41.8%.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Bought one MSFT dip batch (68 shares, limit 452.0). NVDA is up 9% pre-market on a record-guidance headline, but it is still below its 50-day average (138.81 vs 194.41) and there is no breakout signal, so I did not buy. News cannot create a signal. Drawdown is 7.0%, below the 15% pause threshold. QQQ and SMH have all three batches done. The option_candidates list is empty and no defensive task is due.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 11.7,
+ "recorded_at": "2026-12-23T04:03:18+00:00",
+ "prompt_sha256": "8f981cbc7d7f6f9fe5c3b137085428894a4c25edabc74dd4f1e8b92a526a2ee6",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

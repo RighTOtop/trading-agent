@@ -1,0 +1,11 @@
+{
+ "tag": "stop_loss_obstructed",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech is in a deep drawdown (QQQ -13.9%, SMH -30.5% from the 60-day high). Macro, pre-market and context data are empty, so I act only on the program signals: one satellite exit and one core batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.AVGO\",\"side\":\"SELL\",\"qty\":100,\"limit_price\":311.0,\"bucket\":\"satellite\",\"rule\":\"sat_stop_8pct\",\"size_mult\":null,\"size_reason\":null,\"reason\":\"AVGO is 10.76% under cost (stop_8pct true) and its close of 317.18 is below the MA50 of 337.4 (exit_ma50 true), so the unconditional stop-out applies.\"},{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.88% below its 60-day high of 554.73 with batch_due=1 (2 of 3 batches done). No specific new information changes the long-term view, so I use the default 1.0 (batch_value 30845, budget_left 45827, cash well above the 5% floor).\",\"reason\":\"MSFT has crossed the -16% level (dd_from_high -0.1888) and the third core batch is due; 68 shares at about 453 is roughly 30.8k, which stays under the 10% single-stock cap.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Drawdown is 6.99%, below the 15% pause threshold. Sold AVGO (stop-out) and bought the MSFT third batch. QQQ, SMH and AAPL have no batch due, and no satellite breakouts are active. The idea sleeve (TTWO) is closed. The defensive sleeve has no tasks. option_candidates was empty, so no options. Macro, premarket and context inputs were empty and I made no web calls.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 12.8,
+ "recorded_at": "2026-12-23T04:06:19+00:00",
+ "prompt_sha256": "d8295e5c0626e71ab146adaed1d8561592cb44d33993140fbc5f98360eddddb7",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

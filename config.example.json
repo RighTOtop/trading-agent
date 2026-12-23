@@ -1,6 +1,9 @@
 {
+  "lang": "en",
+  "timezone": "Australia/Melbourne",
   "holdings": ["AAPL", "MSFT", "NVDA"],
   "news_keywords": {"AAPL": ["apple", "iphone"], "MSFT": ["microsoft", "azure"], "NVDA": ["nvidia"]},
   "paper_acc_id": 0,
-  "forbidden_acc_ids": []
+  "forbidden_acc_ids": [],
+  "claude_model": "sonnet"
 }

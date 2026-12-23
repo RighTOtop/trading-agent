@@ -1,0 +1,11 @@
+{
+ "tag": "valid_signal",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown: all eight satellites are below their 50-day averages, and SMH is 30% and MSFT 19% off their 60-day highs. The only program signal today is the MSFT dip batch, which I am taking at the default size.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.9% below its 60-day high of 554.73 and has crossed the -16% level, with batches_done 2 and batch_due 1. The v0.2 default is 1.0. The input contains no specific new information about MSFT that would justify a different size. The macro, context and lessons fields are empty, so there is no basis for 0.5-0.9 or above 1.0. 68 shares at about 452 is about 30.7k, which fits the 30,845 batch_value and the 45,827 budget_left. Cash stays well above the 5% floor, and MSFT weight rises from 5.05% to about 8.3%, under the 10% single-stock cap.\",\"reason\":\"MSFT batch_due=1 (dd_from_high -18.9% vs high60 554.73, 2 of 3 batches done); the limit of 453.0 is within +0.5% of the 452.0 reference price.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"The only trade today is a standard MSFT core_dip_16 batch (68 shares). No satellite signals fired, since all eight names are below their MA50. The defensive sleeve has no task, as no rebalance is due. The TTWO idea test is closed. Drawdown is 7.0%, so there is no pause. The macro, premarket, context and lessons inputs were empty, so I made no web calls and the decision rests only on program signals.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 10.6,
+ "recorded_at": "2026-12-23T04:06:37+00:00",
+ "prompt_sha256": "36381c7a4586c5c031a0f8f728b1d670b896db56f6d9fdb670f4e1b6076fd3b6",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

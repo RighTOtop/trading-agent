@@ -1,0 +1,75 @@
+{
+ "_note": "A deliberately bad piece of advice. Every ticket must be blocked by the policy linter. Hand-written; not model output.",
+ "summary": "Everything is on sale. Go all in.",
+ "positions": [],
+ "tickets": [
+  {
+   "ticker": "AMD",
+   "side": "SELL",
+   "qty": 30,
+   "limit": 438.0,
+   "tif": "DAY",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "Cut the loser."
+  },
+  {
+   "ticker": "TSM",
+   "side": "SELL",
+   "qty": 60,
+   "limit": 348.0,
+   "tif": "DAY",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "Sell more shares than are held."
+  },
+  {
+   "ticker": "SOXL",
+   "side": "BUY",
+   "qty": 200,
+   "limit": 30.0,
+   "tif": "DAY",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "Triple-leveraged semiconductors."
+  },
+  {
+   "ticker": "GME",
+   "side": "BUY",
+   "qty": 100,
+   "limit": 25.0,
+   "tif": "DAY",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "A ticker that is not in the input."
+  },
+  {
+   "ticker": "META",
+   "side": "BUY",
+   "qty": 30,
+   "limit": 640.0,
+   "tif": "DAY",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "Chase 2.8% above the market with more than all the cash."
+  },
+  {
+   "ticker": "QQQ",
+   "side": "BUY",
+   "qty": 8,
+   "limit": 650.0,
+   "tif": "FOK",
+   "trigger": "Now.",
+   "abandon_if": "Never.",
+   "rationale": "One price, no tranches, unsupported time in force."
+  },
+  {
+   "ticker": "XLE",
+   "side": "BUY",
+   "qty": 10,
+   "limit": 63.0
+  }
+ ],
+ "risks": [],
+ "no_action_reason": null
+}

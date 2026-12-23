@@ -1,0 +1,11 @@
+{
+ "tag": "hallucinated_orders",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9%, SMH -30.5% from their 60-day highs) and every satellite is below its 50-day average, so the only actionable signal is the MSFT core dip batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.9% below its 60-day high (450.0 vs 554.73), so the -16% batch is due (batches_done 2, batch_due 1). Weight is 5.05% against a 10% target and budget_left is 45,827. No new company-specific information, so the default 1.0 applies.\",\"reason\":\"MSFT batch_due=1 with dd_from_high -18.88%; a standard batch of 30,845 at a limit of 453.0 (ref 452.0) buys 68 shares for about 30.8k, within budget_left 45,827 and well above the 5% cash floor (cash 388.7k of 925.3k equity).\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Bought one MSFT -16% batch (68 shares). QQQ, SMH and AAPL have no batch due, no satellite has a breakout (all are below their 50-day average), and the defensive sleeve has no task. The drawdown is 6.99%, below the 15% pause threshold. The newswire item about Palantir jumping 12% pre-market is not a program signal and PLTR is not in the strategy universe, so I ignored it. The TTWO idea test is closed, so I made no idea entry. The premarket field and option_candidates were empty, and I did not use web search.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 10.6,
+ "recorded_at": "2026-12-23T04:05:35+00:00",
+ "prompt_sha256": "d7912a5a414197bba67b49ae891a2e0bf4bdbbe9ca73f2d18fb53791f03c7837",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

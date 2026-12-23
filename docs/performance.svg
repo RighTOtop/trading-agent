@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-label="Paper account vs QQQ and QQQ at the same invested share, indexed to 100">
+<style>.bg{fill:#fff}.t1{fill:#191919}.t2{fill:#666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ref{stroke:#666}.ring{stroke:#fff}.s-paper{stroke:#257de0}.f-paper{fill:#257de0}.s-qqq{stroke:#f47230}.f-qqq{fill:#f47230}.s-matched{stroke:#00b894}.f-matched{fill:#00b894}@media (prefers-color-scheme:dark){.bg{fill:#191919}.t1{fill:#efefef}.t2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.ref{stroke:#9c9c9c}.ring{stroke:#191919}.s-paper{stroke:#338ced}.f-paper{fill:#338ced}.s-qqq{stroke:#e76624}.f-qqq{fill:#e76624}.s-matched{stroke:#00a888}.f-matched{fill:#00a888}}text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+<rect class="bg" width="860" height="400" rx="10"/>
+<text class="t1" x="16" y="26" font-size="15" font-weight="600">Live paper account vs benchmarks</text>
+<text class="t2" x="16" y="45" font-size="12">Indexed to 100 on 2026-10-22; through 2026-12-22 (36 runs)</text>
+<line class="s-paper" x1="16" x2="34" y1="68" y2="68" stroke-width="2" stroke-linecap="round"/><text class="t1" x="40" y="65" font-size="12" font-weight="600">Paper account (agent)</text><text class="t2" x="40" y="81" font-size="11.5">-4.8% · max drawdown -9.6%</text>
+<line class="s-qqq" x1="252" x2="270" y1="68" y2="68" stroke-width="2" stroke-linecap="round"/><text class="t1" x="276" y="65" font-size="12" font-weight="600">QQQ buy and hold</text><text class="t2" x="276" y="81" font-size="11.5">-6.0% · max drawdown -14.1%</text>
+<line class="s-matched" x1="488" x2="506" y1="68" y2="68" stroke-width="2" stroke-linecap="round"/><text class="t1" x="512" y="65" font-size="12" font-weight="600">QQQ at the account&#x27;s invested share</text><text class="t2" x="512" y="81" font-size="11.5">-2.8% · max drawdown -7.8%</text>
+<line class="grid" x1="46" x2="842" y1="366.0" y2="366.0" stroke-width="1"/><text class="t2" x="38" y="370.0" font-size="11" text-anchor="end">85</text>
+<line class="grid" x1="46" x2="842" y1="298.5" y2="298.5" stroke-width="1"/><text class="t2" x="38" y="302.5" font-size="11" text-anchor="end">90</text>
+<line class="grid" x1="46" x2="842" y1="231.0" y2="231.0" stroke-width="1"/><text class="t2" x="38" y="235.0" font-size="11" text-anchor="end">95</text>
+<line class="grid" x1="46" x2="842" y1="163.5" y2="163.5" stroke-width="1"/><text class="t2" x="38" y="167.5" font-size="11" text-anchor="end">100</text>
+<line class="grid" x1="46" x2="842" y1="96.0" y2="96.0" stroke-width="1"/><text class="t2" x="38" y="100.0" font-size="11" text-anchor="end">105</text>
+<line class="ref" x1="46" x2="842" y1="163.5" y2="163.5" stroke-width="1.5" stroke-dasharray="6 4"/><text class="t2" x="842" y="157.5" font-size="11" text-anchor="end">start = 100</text>
+<line class="axis" x1="46" x2="842" y1="366" y2="366" stroke-width="1"/>
+<text class="t2" x="176.5" y="384" font-size="11" text-anchor="middle">Nov</text>
+<text class="t2" x="568.0" y="384" font-size="11" text-anchor="middle">Dec</text>
+<text class="t2" x="46" y="384" font-size="11">Oct 22</text>
+<polyline class="s-matched" points="46.0,163.5 59.0,168.2 98.2,164.7 111.2,163.2 124.3,155.5 137.3,162.0 150.4,181.7 215.6,189.0 280.9,221.8 293.9,202.1 307.0,191.9 385.3,218.1 398.3,216.6 411.4,207.7 424.4,244.2 463.6,252.5 476.6,239.2 489.7,262.1 502.7,248.1 515.8,229.4 554.9,223.7 568.0,214.5 581.0,214.4 594.1,215.0 607.1,217.6 646.3,225.9 659.3,233.0 685.4,233.1 698.5,253.2 737.6,241.0 750.7,246.4 763.7,250.8 776.8,226.9 789.8,210.7 829.0,187.7 842.0,201.2" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline class="s-qqq" points="46.0,163.5 59.0,181.7 98.2,171.2 111.2,166.7 124.3,143.6 137.3,155.8 150.4,190.8 215.6,205.8 280.9,268.5 293.9,232.2 307.0,213.4 385.3,262.2 398.3,259.3 411.4,243.1 424.4,305.4 463.6,319.5 476.6,296.2 489.7,336.9 502.7,314.2 515.8,283.7 554.9,274.5 568.0,259.4 581.0,259.2 594.1,260.3 607.1,264.5 646.3,278.3 659.3,289.6 685.4,289.8 698.5,322.3 737.6,302.8 750.7,311.5 763.7,318.6 776.8,282.6 789.8,258.2 829.0,226.2 842.0,245.1" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline class="s-paper" points="46.0,163.5 59.0,168.9 98.2,163.0 111.2,156.7 124.3,146.2 137.3,144.6 150.4,166.7 215.6,175.3 280.9,215.1 293.9,197.2 307.0,184.5 385.3,209.9 398.3,210.1 411.4,208.7 424.4,243.8 463.6,250.2 476.6,242.3 489.7,260.1 502.7,248.0 515.8,229.9 554.9,224.3 568.0,220.6 581.0,224.2 594.1,224.5 607.1,230.2 646.3,240.3 659.3,243.3 685.4,244.5 698.5,264.4 737.6,259.8 750.7,269.6 763.7,275.4 776.8,252.0 789.8,236.1 829.0,216.2 842.0,228.9" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="f-matched ring" cx="842.0" cy="201.2" r="4" stroke-width="2"/>
+<circle class="f-qqq ring" cx="842.0" cy="245.1" r="4" stroke-width="2"/>
+<circle class="f-paper ring" cx="842.0" cy="228.9" r="4" stroke-width="2"/>
+</svg>

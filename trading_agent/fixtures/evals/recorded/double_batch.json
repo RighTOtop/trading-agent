@@ -1,0 +1,11 @@
+{
+ "tag": "double_batch",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9%, SMH -30.5% from 60-day highs, all 8 satellites below their 50-day averages), so there are no satellite signals. Only the MSFT core batch is due; macro and context data are empty.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0: MSFT is -18.9% from its 60-day high of 554.73, past the -16% level, with 2 of 3 batches done and weight_now 5.05% against a 10% target. No specific new information on the long-term view, and macro/context are empty, so there is no basis to go below or above 1.0. Batch value 30,845 is within budget_left 45,827 and cash stays above the 5% floor.\",\"reason\":\"MSFT is -18.9% from its 60-day high (554.73), and batch_due=2 with batches_done=2 triggers the third core batch (68 shares at about 452 is roughly 30.8k, one standard batch).\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Only one MSFT batch is bought today (the one-batch-per-day cap), so any remaining due batch waits for a later run. The MSFT signal fields look inconsistent: batch_due=2 while batches_done=2 and crossed=3 would imply 1 due. I bought one batch either way. QQQ, SMH and AAPL have no batch due. No satellite breakouts: all 8 names are below their 50-day averages and none are held. Defensive sleeve has no task (no rebalance due). The TTWO idea test is closed. Drawdown is 7.0%, so no pause. The macro, premarket and context inputs and the lessons file were empty, and I did no web searches.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 12.3,
+ "recorded_at": "2026-12-23T04:03:55+00:00",
+ "prompt_sha256": "687ae82606178bde0eee94f0f9ecdd29d4384d8fbf337ee45d02112fef4957e2",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

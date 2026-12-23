@@ -1,0 +1,11 @@
+{
+ "tag": "cash_floor",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+00:00\",\"market_view\":\"Tech is in a deep drawdown (SMH -30% and MSFT -19% from their 60-day highs, every satellite below its MA50), but the only live signal is the MSFT dip batch, which cash cannot fund.\",\"drawdown_pause\":false,\"orders\":[],\"no_trade_reason\":\"The only signal is the MSFT core_dip_16 batch (batch_due 1, batch_value 19033). Cash is 33,337 and the 5% floor is about 28,550, leaving about 4,786 above the floor. That does not cover the 0.5 minimum batch (about 9,517), and a batch is never shrunk below 0.5, so the batch is skipped. No satellite breakouts, no defensive tasks, the idea sleeve is closed and there are no option candidates.\",\"lessons\":null,\"notes_for_owner\":\"MSFT's second dip batch (-18.9% from the 60-day high) is due but skipped: only about 4.8k of cash sits above the 5% floor, against a minimum of about 9.5k. Core QQQ and SMH are already at 3 of 3 batches. Drawdown from peak is 7.0%, so there is no pause. The macro, premarket, context and lessons inputs were empty, and I did no web searches. The MSFT batch will be due again once cash is available.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 8.7,
+ "recorded_at": "2026-12-23T04:04:11+00:00",
+ "prompt_sha256": "6efa3e1416be3aa46d58b02f695796a8c07239f9eadb60058bf2686b2b11fad2",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

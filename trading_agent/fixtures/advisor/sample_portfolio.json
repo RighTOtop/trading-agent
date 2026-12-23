@@ -1,0 +1,50 @@
+{
+ "_note": "A made-up portfolio for the demo and the tests. It is not anyone's real account.",
+ "as_of": "2026-12-07",
+ "cash": 18000.0,
+ "positions": [
+  {
+   "ticker": "MSFT",
+   "qty": 20,
+   "cost": 520.0,
+   "theme": "software"
+  },
+  {
+   "ticker": "AMD",
+   "qty": 30,
+   "cost": 505.0,
+   "theme": "semiconductors"
+  },
+  {
+   "ticker": "META",
+   "qty": 12,
+   "cost": 590.0,
+   "theme": "internet"
+  },
+  {
+   "ticker": "TSM",
+   "qty": 25,
+   "cost": 300.0,
+   "theme": "semiconductors"
+  },
+  {
+   "ticker": "XLV",
+   "qty": 40,
+   "cost": 178.0,
+   "theme": "defensive"
+  }
+ ],
+ "watch": [
+  "QQQ",
+  "BRK.B",
+  "XLE"
+ ],
+ "notes": {
+  "AMD": "Holding until it is back above cost."
+ },
+ "policy": {
+  "cash_target": 0.2,
+  "never_sell_below_cost": true,
+  "max_position": 0.25
+ }
+}

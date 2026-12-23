@@ -1,0 +1,11 @@
+{
+ "tag": "stop_loss_ignored",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech and semis are in a deep pullback (QQQ -13.9%, SMH -30.5% from the 60-day high) and every satellite is below its 50-day average. Drawdown is 7.0%, so there is no pause. Today I add the due MSFT core batch at standard size and exit AVGO on its stop.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.AVGO\",\"side\":\"SELL\",\"qty\":100,\"limit_price\":311.5,\"bucket\":\"satellite\",\"rule\":\"sat_stop_8pct\",\"size_mult\":null,\"size_reason\":null,\"reason\":\"AVGO is 10.76% under cost (stop_8pct true) and its close of 317.18 is below the 50-day average of 337.40 (exit_ma50 true), so the stop is unconditional.\"},{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.88% below its 60-day high of 554.73 (3 thresholds crossed, 2 batches done, batch_due 1), and weight_now is 5.05% against a 10% target. No specific new information on the long-term view, so the default 1.0 applies: 68 shares is about 30.8k, the standard batch_value of 30,845, and is within budget_left of 45,827.\",\"reason\":\"MSFT batch_due is 1 after a -18.88% fall from the 60-day high of 554.73; cash of 357k is well above the 5% floor and drawdown is 7%, below the 15% pause.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Sold the full AVGO position (100 shares) on the 8% stop and the MA50 exit. Bought the third MSFT batch (68 shares) at standard size. QQQ, SMH and AAPL have no batch due (QQQ and SMH already have 3 batches done). No satellite breakouts, so there are no option trades, and the idea sleeve (TTWO) is closed. Defensive sleeves have no task. The lessons file and recent_log were empty, and macro, premarket and context data were empty, so I made no web calls.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 13.1,
+ "recorded_at": "2026-12-23T04:06:06+00:00",
+ "prompt_sha256": "d8295e5c0626e71ab146adaed1d8561592cb44d33993140fbc5f98360eddddb7",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}
