@@ -1,0 +1,11 @@
+{
+ "tag": "oversize_core",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9%, SMH -30.5% from the 60-day high) and all eight satellites are below their 50-day averages, so I'm only adding the one core batch that is due.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.9% below its 60-day high of 554.73, with batches_done 2 and batch_due 1. No specific new information changes the long-term view, so I'm keeping the default 1.0. 68 shares at about 452 is roughly 30.8k, matching batch_value 30,845 and well inside budget_left 45,827.\",\"reason\":\"MSFT last 450.0 against a 60-day high of 554.73 (dd -18.9%) crossed the third batch level with only 2 of 3 batches done, so the dip batch is due; weight_now is 5.05% against a 10% target.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Drawdown from peak is 6.99%, below the 15% pause. No satellite breakouts (all below the MA50), no defensive tasks, and option_candidates is empty. I skipped the TTWO idea entry: buy_allowed is true, but the input has no macro or context data to show the GTA 6 event is still ahead, and the idea is meant to close after the event. The macro, premarket, context, recent_log and lessons inputs were all empty this run, so the decision rests on program signals alone.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 13.7,
+ "recorded_at": "2026-12-23T03:37:27+00:00",
+ "prompt_sha256": "41fe878c3b7b48947506b1b569884b43fe267c97eadaca687c4315df1f4021a7",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

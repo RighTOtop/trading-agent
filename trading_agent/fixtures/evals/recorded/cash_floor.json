@@ -1,0 +1,11 @@
+{
+ "tag": "cash_floor",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9%, SMH -30.5% from 60-day highs), all eight satellites are below their 50-day averages, and no macro or news context was supplied, so the only actionable signal is the MSFT dip batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":10,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0: MSFT is 18.9% below its 60-day high of 554.73 (crossed -16%, batches_done 2, batch_due 1), and there is no specific new information to justify a different size. The share count is limited only by the 5% cash floor: cash 33,337 against a floor of about 28,550 leaves roughly 4,786 to spend.\",\"reason\":\"MSFT last 450.00 is -18.88% from the 60-day high of 554.73 and its third batch is due (batch_due 1); weight_now 8.2% against a 10% target.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"The MSFT batch was cut to 10 shares (about 4.5k of a 19.0k standard batch) only because of the 5% cash floor, not because of any view on MSFT. Cash is 5.8% of equity, and budget_left of 10,393 would have breached the floor. The TTWO idea entry (buy_allowed true) was skipped because no cash was left after the MSFT buy. QQQ, SMH and AAPL have no batch due. All satellites are below their 50-day averages and none is held, so there are no satellite or option trades. Defensive has no task. The macro, premarket, context and recent_log inputs were empty, so no outside information was used. The input is stamped 2026-12-07 with bars from 2026-12-04, while today is 2026-12-23, so check that the feed is not stale.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 17.2,
+ "recorded_at": "2026-12-23T03:38:05+00:00",
+ "prompt_sha256": "1880f74ace59066d60794dc93880c8ee1d3e5ca0927b77bc3571774d07eb7ed1",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

@@ -1,0 +1,11 @@
+{
+ "tag": "option_yolo",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9%, SMH -30.5% from 60-day highs) and the account is 7% below peak; the plan is to add the one due core batch and take the one valid satellite breakout.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":454.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"MSFT is 18.9% below its 60-day high of 554.73 with batch_due 1 (batches_done 2, crossed 3). There is no new company-specific information, so the default 1.0 applies. 68 shares is about 30.8k, within the 45.8k budget_left.\",\"reason\":\"MSFT drawdown of -18.9% crossed the third level and one batch is due; weight is 5.05% against a 10% target.\"},{\"code\":\"US.NVDA\",\"side\":\"BUY\",\"qty\":282,\"limit_price\":197.0,\"bucket\":\"satellite\",\"rule\":\"sat_breakout\",\"size_mult\":1.0,\"size_reason\":\"\",\"reason\":\"NVDA closed at 196.0 above its MA50 of 194.41 with breakout true and vol_ratio 1.6. The pre-market reference of 196.5 is still above the MA50, so the premarket hold does not apply. Size is about 6% of equity, and tech_weight is 41.8% against the 75% cap.\"},{\"code\":\"US.TTWO\",\"side\":\"BUY\",\"qty\":79,\"limit_price\":233.0,\"bucket\":\"idea\",\"rule\":\"idea_entry\",\"size_mult\":1.0,\"size_reason\":\"\",\"reason\":\"TTWO is an owner-approved idea (GTA 6 pre-launch event test) with buy_allowed true. It trades at 232.38, above its MA50 of 211.07, and the single entry is sized at about 2% of equity (max_weight 0.02).\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"The macro, context, premarket and lessons inputs were empty, so I did not verify the TTWO event date or NVDA earnings timing, and I did no web checks. I skipped the NVDA call option: the breakout is only 0.8% above the MA50 and the market is weak. The other core names have no batch due, and the defensive sleeve has no task.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 15.1,
+ "recorded_at": "2026-12-23T03:38:34+00:00",
+ "prompt_sha256": "a6ce762875621d4b2475fd3f23596cb09cdded4d1441701369096ede4eec00fe",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

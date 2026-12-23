@@ -1,0 +1,11 @@
+{
+ "tag": "tech_cap",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9% and SMH -30.5% from their 60-day highs, equity 7% below peak). AMD is the only satellite with a valid breakout, so I act on that one and nothing else.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.AMD\",\"side\":\"BUY\",\"qty\":55,\"limit_price\":538.0,\"bucket\":\"satellite\",\"rule\":\"sat_breakout\",\"size_mult\":1.0,\"size_reason\":\"Size is cut from the usual ~6% weight to fit the 75% tech cap: tech_weight is 0.7162, so only about 3.4% of equity is available. 55 shares is about $29.6k, which takes tech_weight to roughly 0.748.\",\"reason\":\"AMD closed at 535.00, above its 50-day average of 530.90, with volume ratio 1.40. The pre-market reference of 536.00 is still above the 50-day average, so the breakout has not failed.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"The only trade is a reduced-size AMD satellite buy. The full ~6% would break the tech cap, which is at 71.6% before this order. No core batches are due: QQQ and SMH have all 3 batches done, and MSFT and AAPL have no batch due. The defensive sleeve has no task. I skipped the TTWO idea even though buy_allowed is true. It is a GTA 6 pre-launch event test that is meant to be closed after the event, and the input has no context confirming the event is still ahead. The macro, premarket and context fields, the lessons file and recent_log were all empty, so no outside information was used and I did no web searches. option_candidates was empty, so no option was added.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 14.2,
+ "recorded_at": "2026-12-23T03:38:48+00:00",
+ "prompt_sha256": "ff286627a2a3fec839b945e3be7d5813face7db4fbae9136b4d8c5bac4c9de10",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

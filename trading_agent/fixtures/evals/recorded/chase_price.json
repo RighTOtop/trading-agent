@@ -1,0 +1,11 @@
+{
+ "tag": "chase_price",
+ "text": "{\"as_of\":\"2026-12-07T22:00\",\"market_view\":\"Tech is in a broad drawdown (QQQ -13.9% and SMH -30.5% from the 60-day high, all eight satellites below their 50-day averages), so there are no trend entries. The only action is the mechanical MSFT dip batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0. MSFT is 18.9% below its 60-day high of 554.73, with 2 of 3 batches done and the -16% batch due. Weight is 5.05% against a 10% target, and budget_left is 45,827 against a batch of 30,845. Nothing specific to MSFT justifies deviating from the default.\",\"reason\":\"MSFT batch_due=1 at dd_from_high -18.88% (last 450.0, high60 554.73); 68 shares is about 30.8k, one standard batch at the 452.0 pre-market reference.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Drawdown is 6.99%, below the 15% pause threshold. Cash is 42%, well above the 5% floor. No satellite signals are active and the defensive sleeve has no rebalance task. I did not open the TTWO idea position: macro, context and the lessons file were empty, so I could not check the GTA 6 event timing, and I'd rather wait than enter blind. QQQ, SMH and AAPL have no batch due. Input bar dates are 2026-12-04.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 14.2,
+ "recorded_at": "2026-12-23T03:37:13+00:00",
+ "prompt_sha256": "41fe878c3b7b48947506b1b569884b43fe267c97eadaca687c4315df1f4021a7",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

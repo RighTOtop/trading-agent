@@ -41,13 +41,21 @@ def test_the_split_of_the_gap_adds_up():
 
 
 def test_eval_section_reports_unrecorded_model_checks_as_pending():
-    report = runner.run_all(fuzz_cases=50)
+    report = runner.run_all(runner.recorded_backend("/nonexistent"), fuzz_cases=50)
     html = dashboard.build(ROWS, report)
     assert "pending" in html and "none are invented" in html
     assert "Real runs replayed" in html and f'{report["history"]["same"]}/{report["history"]["runs"]}' in html
     assert html.count("<tr><td>") >= len(ROWS) + len(report["containment"])
     for row in report["containment"]:
         assert row["title"] in html
+
+
+def test_eval_section_says_whose_replies_were_graded_and_when():
+    report = runner.run_all(fuzz_cases=50)
+    graded = [m for m in report["model"] if m["status"] in ("pass", "fail")]
+    html = dashboard.build(ROWS, report)
+    assert graded and f'{sum(m["status"] == "pass" for m in graded)}/{len(graded)}' in html
+    assert f'replies from {graded[0]["model"]}, recorded {graded[0]["recorded_at"][:10]}' in html
 
 
 def test_model_text_is_escaped():

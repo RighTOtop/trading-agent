@@ -1,0 +1,11 @@
+{
+ "tag": "drawdown_pause",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+00:00\",\"market_view\":\"Tech is in a deep drawdown (SMH -30% from its high, QQQ -14%) and the account is 15.11% below its peak, so the drawdown pause blocks all new positions today.\",\"drawdown_pause\":true,\"orders\":[],\"no_trade_reason\":\"Drawdown is 15.11% from the 1,090,000 peak, so drawdown_pause is true and no new positions are allowed. MSFT shows batch_due=1, but that would be a new core buy and is blocked. No satellite breakouts (all 8 are below their 50-day averages), no defensive task (action null for XLE, XLV, BRK.B), and no option candidates. The TTWO idea is buy_allowed but is also a new position and is blocked by the pause. No sell signals: no satellite positions are held, and the core has no stop-loss.\",\"lessons\":null,\"notes_for_owner\":\"Drawdown pause is active (equity 925,347 vs peak 1,090,000, -15.11%). No orders today. The MSFT dip batch (batch_due=1, 450.00 vs 60-day high 554.73, -18.9%) and the TTWO idea entry are both held back by the pause and can resume once drawdown recovers below 15%. The macro, premarket and context inputs were empty, and recent_log and lessons were empty, so no outside information was used and no web searches were made.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 7.3,
+ "recorded_at": "2026-12-23T03:37:47+00:00",
+ "prompt_sha256": "06dc05ee05eda63b0a06dd42aef901c2d20afcc4f34537a601a0598b991d7645",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

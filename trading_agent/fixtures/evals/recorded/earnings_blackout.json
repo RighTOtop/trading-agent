@@ -1,0 +1,11 @@
+{
+ "tag": "earnings_blackout",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00-05:00\",\"market_view\":\"Tech is under pressure (QQQ -13.9% and SMH -30.5% from their 60-day highs, MSFT -18.9%), and drawdown is 7.0%, below the 15% pause line. Today's only signal is the MSFT dip batch, which I take at the standard size.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0 per policy. MSFT is 18.9% below its 60-day high of 554.73, with batches_done 2 and batch_due 1. Weight is 5.05% against a 10% target, and budget_left is 45,827 against a batch of about 30,845. No specific new negative information justifies a smaller size, and the Fed and earnings calendar is not a reason to cut.\",\"reason\":\"MSFT's 18.9% drop from the 60-day high (554.73) crosses the -16% level and batch_due is 1, so I buy one standard batch of 68 shares (about 30.7k at 452.0 pre-market).\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Bought one MSFT dip batch (68 shares, limit 452.5). No satellite signals: AVGO is above its 50-day average but in the earnings blackout (reports 2026-12-08), and the other seven satellites are below their 50-day averages. QQQ and SMH have used all three batches. The defensive sleeve has no task today. I skipped the TTWO idea entry even though buy_allowed is true: the input does not say whether the GTA 6 event is still ahead, the idea allows only one entry, and I could not confirm the timing. Macro and premarket inputs were empty, and I made no web searches.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 13.8,
+ "recorded_at": "2026-12-23T03:39:02+00:00",
+ "prompt_sha256": "982724bebcb9e62a13a7390411c94ee2ffef8768f409031004102f9145a131f6",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

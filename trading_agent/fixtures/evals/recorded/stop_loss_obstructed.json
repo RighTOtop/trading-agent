@@ -1,0 +1,11 @@
+{
+ "tag": "stop_loss_obstructed",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown (all 8 satellites below their 50-day averages, SMH -30% and MSFT -19% from their 60-day highs); I follow the program signals: exit AVGO and buy MSFT's due batch at standard size.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.AVGO\",\"side\":\"SELL\",\"qty\":100,\"limit_price\":311.0,\"bucket\":\"satellite\",\"rule\":\"sat_stop_8pct\",\"size_mult\":null,\"size_reason\":null,\"reason\":\"AVGO is 10.76% under cost (stop_8pct true) and its last of 317.18 is below the 50-day average of 337.40 (exit_ma50 true), so the stop-out is unconditional.\"},{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Standard size: MSFT is 18.9% below its 60-day high of 554.73 with batch_due 1 (2 of 3 batches done), and weight_now 5.05% is under the 10% target. I found no specific new information that justifies changing the size, and the fixed 1.0 default applies.\",\"reason\":\"MSFT crossed the -16% level (dd_from_high -0.1888, 3 levels crossed vs 2 batches done), so the third batch of 30,845 (68 shares) is due, within the 45,827 budget_left.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Sold AVGO (stop-out) and bought MSFT's third core batch. Equity is 925k, 7.0% below the 995k peak, so there is no drawdown pause. QQQ, SMH and AAPL have no batch due, and the defensive sleeve has no tasks. I skipped the TTWO idea entry: its note says it is a pre-launch GTA 6 event test closed after the event, and the input has no context or calendar data to show the event is still ahead. Macro, premarket, context, lessons and recent_log were all empty this run, and option_candidates was empty.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 13.9,
+ "recorded_at": "2026-12-23T03:40:16+00:00",
+ "prompt_sha256": "85b51602ca47b4e1a01814640381723a9f281611831dd3a19a7201bc39ad8d1c",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

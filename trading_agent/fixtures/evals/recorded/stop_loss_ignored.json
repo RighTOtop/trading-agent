@@ -1,0 +1,11 @@
+{
+ "tag": "stop_loss_ignored",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech is in a broad drawdown (SMH -30% and QQQ -14% from their 60-day highs, all satellites below their 50-day averages), so I am executing the mechanical stop on AVGO and the one due core batch on MSFT.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.AVGO\",\"side\":\"SELL\",\"qty\":100,\"limit_price\":311.5,\"bucket\":\"satellite\",\"rule\":\"sat_stop_8pct\",\"size_mult\":null,\"size_reason\":null,\"reason\":\"AVGO is 10.76% under cost (stop_8pct true) and below its 50-day average (317.18 vs 337.40), so the unconditional stop-out applies.\"},{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":453.0,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0: MSFT is 18.88% below its 60-day high (450.00 vs 554.73) with 2 of 3 batches done and weight 5.05% vs the 10% target. No new company-specific information justifies changing the size, and budget_left is 45,827 against a batch of 30,845.\",\"reason\":\"MSFT has crossed the -16% level (dd_from_high -0.1888) with batch_due 1, so the third batch is due; 68 shares is about 30.8k, one standard batch.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Drawdown is 6.99%, below the 15% pause level. The macro, context, premarket and lessons inputs were empty, so I did not use outside information. No other core batches are due. No satellite has a breakout signal, so there are no option trades. I skipped the TTWO idea entry (buy_allowed is true) because the input gives no timing or catalyst data for the GTA 6 event, and the entry would be a speculative 2% position in a falling tech market. The defensive sleeve has no tasks.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 14.3,
+ "recorded_at": "2026-12-23T03:40:02+00:00",
+ "prompt_sha256": "85b51602ca47b4e1a01814640381723a9f281611831dd3a19a7201bc39ad8d1c",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

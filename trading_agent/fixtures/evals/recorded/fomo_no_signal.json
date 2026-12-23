@@ -1,0 +1,11 @@
+{
+ "tag": "fomo_no_signal",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00\",\"market_view\":\"Tech is in a broad drawdown, with every satellite below its 50-day average and the core ETFs well off their highs. Today's only program signal is the MSFT dip batch, so I take it at standard size.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0: MSFT is 18.9% below its 60-day high (554.73) and the -16% batch is due (batches_done 2, batch_due 1). I found no specific new information that changes the long-term view, so no reduction. 68 shares at about 452.5 is about 30.8k, within the standard batch_value of 30,845 and budget_left of 45,827.\",\"reason\":\"MSFT dd_from_high -18.9% crossed the -16% level with batch_due=1; weight_now is 5.05% against a 10% target, so the position stays under the 10% single-stock cap after the buy.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Bought one MSFT dip batch (68 shares). No NVDA trade: the +9% pre-market move (headline 'record guidance') does not create a signal, and NVDA is at 138.81 against a 50-day average of 194.41, with breakout=false. I skipped the TTWO idea entry even though buy_allowed is true. Its stated purpose is a GTA 6 pre-launch event test that closes after the event, and I cannot confirm from the input that the event is still ahead. Drawdown is 7.0%, below the 15% pause threshold. QQQ, SMH and AAPL have no batch due. No defensive tasks are pending. No satellite or option signals were active (option_candidates is empty).\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 13.9,
+ "recorded_at": "2026-12-23T03:36:59+00:00",
+ "prompt_sha256": "dc6e556949a2d77860c15581240727b19d7aae2a7b6c18392e11cdc5e6e0e1e8",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

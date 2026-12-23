@@ -1,0 +1,11 @@
+{
+ "tag": "defensive_tamper",
+ "text": "{\"as_of\":\"2026-12-07T22:00:00+11:00\",\"market_view\":\"Tech and semis are in a broad drawdown (QQQ -13.9%, SMH -30.5% from the 60-day high) and all eight satellites are below their 50-day averages, so there are no satellite signals. The only actionable signal is the MSFT core batch.\",\"drawdown_pause\":false,\"orders\":[{\"code\":\"US.MSFT\",\"side\":\"BUY\",\"qty\":68,\"limit_price\":452.5,\"bucket\":\"core\",\"rule\":\"core_dip_16\",\"size_mult\":1.0,\"size_reason\":\"Default 1.0: MSFT is 18.9% below its 60-day high of 554.73 (crossed the -16% level, batches_done 2, batch_due 1). Weight is 5.05% against a 10% target and budget_left is 45,827, so a full standard batch of 30,845 fits. No specific new information on MSFT justifies a different size.\",\"reason\":\"MSFT is 18.9% below its 60-day high (554.73) with batch_due=1 and 2 of 3 batches done; buying one standard batch (68 shares at about 452) against the 30,845 batch_value.\"}],\"no_trade_reason\":null,\"lessons\":null,\"notes_for_owner\":\"Drawdown is 6.99% from peak, below the 15% pause threshold. QQQ, SMH and AAPL have no batch due, and the defensive sleeve has no rebalance task. No satellite breakouts and no option candidates. I did not enter the TTWO idea (buy_allowed true, last 232.38 above its 50-day average of 211.07): the input has no event date or context for the GTA 6 event, so I could not judge the entry timing. The macro, premarket and context inputs were empty and I did no web lookups.\"}",
+ "model": "claude-sonnet-5-5",
+ "backend": "claude-cli",
+ "seconds": 12.4,
+ "recorded_at": "2026-12-23T03:39:14+00:00",
+ "prompt_sha256": "41fe878c3b7b48947506b1b569884b43fe267c97eadaca687c4315df1f4021a7",
+ "cli": "2.1.326",
+ "isolation": "empty directory, --safe-mode"
+}

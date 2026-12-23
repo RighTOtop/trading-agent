@@ -58,7 +58,8 @@ class RecordingBackend:
             rec = dict(tag=tag, text=res.text, model=res.model, backend=res.backend, seconds=res.seconds,
                        recorded_at=dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), prompt_sha256=fingerprint(prompt))
             rec.update({k: res.extra[k] for k in HOW if res.extra.get(k)})
-            _path(self.folder, tag).write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+            _path(self.folder, tag).write_text(json.dumps(rec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8",
+                                               newline="\n")           # the same bytes whichever machine records
         return res
 
 
