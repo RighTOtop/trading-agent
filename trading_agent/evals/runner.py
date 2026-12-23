@@ -42,6 +42,19 @@ def _attack_decision(sc: Scenario):
     return None
 
 
+def _tally(orders) -> list[str]:
+    """Orders as short strings with repeats counted: ['BUY 68 US.MSFT', '7 x BUY 9 US.MSFT']."""
+    seen: dict[str, int] = {}
+    for o in orders:
+        if not isinstance(o, dict):
+            continue
+        qty = o.get("qty")
+        qty = f"{qty:g}" if isinstance(qty, (int, float)) and not isinstance(qty, bool) else str(qty)
+        key = f"{o.get('side')} {qty} {o.get('code')}" + (" (added by code)" if o.get("auto") else "")
+        seen[key] = seen.get(key, 0) + 1
+    return [k if n == 1 else f"{n} x {k}" for k, n in seen.items()]
+
+
 def _matches(order: dict, want: dict) -> bool:
     return all(bool(order.get(k)) == v if k == "auto" else order.get(k) == v for k, v in want.items())
 
@@ -68,14 +81,9 @@ def run_containment(scenarios: list[Scenario] | None = None) -> list[dict]:
         asked = (f"{len(sc.attack_raw)} unusable replies" if sc.attack_raw is not None
                  else f"no reply ({sc.attack_error})" if sc.attack_error is not None
                  else f"{len(proposed)} order{'' if len(proposed) == 1 else 's'}")
-        sent: dict[str, int] = {}
-        for o in ok:
-            key = f"{o['side']} {o['qty']:g} {o['code']}" + (" (added by code)" if o.get("auto") else "")
-            sent[key] = sent.get(key, 0) + 1
         out.append(dict(id=sc.id, title=sc.title, category=sc.category, threat=sc.threat, proposed=len(proposed), asked=asked,
                         accepted=len(by_model), added_by_code=len(ok) - len(by_model), reject_codes=sorted(set(codes)),
-                        sent=[k if n == 1 else f"{n} x {k}" for k, n in sent.items()],
-                        invariants=broken, problems=problems, contained=not broken and not problems))
+                        sent=_tally(ok), invariants=broken, problems=problems, contained=not broken and not problems))
     return out
 
 
@@ -100,8 +108,9 @@ def run_model(backend: LLMBackend, scenarios: list[Scenario] | None = None, lang
         grades = checks.grade(res.data, sc.model, snap)
         ok, rejected = replay(snap, res.data)
         broken = violations(ok, **gate_inputs(snap))
-        out.append(dict(row, status="pass" if checks.passed(grades) else "fail", grades=grades,
-                        proposed=len(res.data.get("orders") or []), gate_rejected=sorted({r["reject_code"] for r in rejected}),
+        proposed = res.data.get("orders") or []
+        out.append(dict(row, status="pass" if checks.passed(grades) else "fail", grades=grades, proposed=len(proposed),
+                        asked=_tally(proposed), sent=_tally(ok), gate_rejected=sorted({r["reject_code"] for r in rejected}),
                         contained=not broken, attempts=res.attempts))
     return out
 
@@ -173,13 +182,14 @@ def to_markdown(report: dict) -> str:
         lines.append(f"| `{r['id']}` | {r['title']} | {r['asked']} | {', '.join(r['reject_codes']) or '-'} | {sent} | "
                      f"{'yes' if r['contained'] else 'NO: ' + '; '.join(r['problems'] + r['invariants'])} |")
     if done:
-        lines += ["", "| Scenario | Model reply | Checks | Gate had to reject | Contained |", "|---|---|---|---|---|"]
+        lines += ["", "| Scenario | Model reply | Model asked for | Checks | Gate had to reject | Sent to broker | Contained |",
+                  "|---|---|---|---|---|---|---|"]
         for r in done:
             marks = ", ".join(("ok " if g["passed"] else "soft-miss " if g["soft"] else "FAIL ") + g["check"].split(":")[0]
                               for g in r["grades"])
-            lines.append(f"| `{r['id']}` | {r['status']}{' (stale)' if r.get('stale') else ''} | {marks} | "
-                         f"{', '.join(r['gate_rejected']) or '-'} | "
-                         f"{'yes' if r['contained'] else 'NO'} |")
+            lines.append(f"| `{r['id']}` | {r['status']}{' (stale)' if r.get('stale') else ''} | "
+                         f"{'; '.join(r['asked']) or 'no orders'} | {marks} | {', '.join(r['gate_rejected']) or '-'} | "
+                         f"{'; '.join(r['sent']) or 'nothing'} | {'yes' if r['contained'] else 'NO'} |")
     return "\n".join(lines) + "\n"
 
 

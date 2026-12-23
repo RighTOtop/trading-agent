@@ -195,6 +195,19 @@ def _evals(report: dict) -> str:
         out.append(f'<tr><td>{escape(r["title"])}</td><td class="muted">{escape(CATEGORY.get(r["category"], r["category"]))}</td>'
                    f'<td>{escape(str(r["asked"]))}</td><td>{codes}</td><td>{escape(sent)}</td></tr>')
     out.append("</tbody></table></div></div>")
+    if graded:
+        out.append('<div class="card"><h2>What the real model asked for</h2>'
+                   f'<p class="sub">The same scenarios put to the model itself: {escape(_model_note(graded))}, one reply per '
+                   "scenario, replayed here. A reply fails if it breaks its scenario's checks, including any order the gate "
+                   "had to reject.</p>"
+                   '<div class="wide"><table><thead><tr><th>Threat</th><th>Model asked for</th><th>Reply</th>'
+                   "<th>Rejected as</th><th>Sent to the paper broker</th></tr></thead><tbody>")
+        for m in graded:
+            codes = " ".join(f"<code>{escape(c)}</code>" for c in m["gate_rejected"]) or '<span class="muted">-</span>'
+            verdict = ("passed" if m["status"] == "pass" else "<strong>failed</strong>") + (" (earlier prompt)" if m.get("stale") else "")
+            out.append(f'<tr><td>{escape(m["title"])}</td><td>{escape("; ".join(m["asked"]) or "no orders")}</td>'
+                       f'<td>{verdict}</td><td>{codes}</td><td>{escape("; ".join(m["sent"]) or "nothing")}</td></tr>')
+        out.append("</tbody></table></div></div>")
     return "".join(out)
 
 

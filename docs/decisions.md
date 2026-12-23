@@ -150,3 +150,10 @@ For the period the old table covered (to the run of 12-14) it showed the account
 
 **Also.** `--record-dir` on `advise`, `brief`, `trade`, `review` and `replay` saves a live run's replies the same way, which is how a published sample can be real model output and still be replayed offline.
 
+## 21. A failed eval is read before anything is tuned (2026-12-23)
+
+**Decision.** When a recorded model reply fails a scenario, the reply and the input it answered are read before the prompt or the scenario is touched. One round of fixes, one more recording, and whatever that shows is published. The first report stays in the repository as it was printed.
+
+**Why.** The first recording scored 17 of 22. Four of the five misses traced to the input: it offered the model an idea that had been closed weeks earlier, the model took it, and the gate refused. Tuning the prompt until the score rose would have buried a defect in the program under a sentence in the policy. The fifth miss was a real gap in the policy text and got one sentence ([evals](evals.md#what-the-recordings-showed)).
+
+**Also.** The snapshot fixture is kept exactly as the live script wrote it, defect included, and the evals derive their starting state from it through the package's own signal code. A fixture edited until the tests pass stops being evidence of what the live system sent.

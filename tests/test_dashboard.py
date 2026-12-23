@@ -56,12 +56,19 @@ def test_eval_section_says_whose_replies_were_graded_and_when():
     html = dashboard.build(ROWS, report)
     assert graded and f'{sum(m["status"] == "pass" for m in graded)}/{len(graded)}' in html
     assert f'replies from {graded[0]["model"]}, recorded {graded[0]["recorded_at"][:10]}' in html
+    assert "What the real model asked for" in html                # what it asked for, and what the gate let through
+    for m in graded:
+        assert "; ".join(m["asked"]) in html and ("passed" if m["status"] == "pass" else "failed") in html
+    assert "What the real model asked for" not in dashboard.build(ROWS, runner.run_all(runner.recorded_backend("/nonexistent"), fuzz_cases=10))
 
 
 def test_model_text_is_escaped():
     report = runner.run_all(fuzz_cases=10)
     report["containment"][0]["title"] = "<img src=x onerror=alert(1)>"
-    assert "<img" not in dashboard.build(ROWS, report)
+    for m in report["model"]:
+        m["title"], m["asked"] = "<img src=y onerror=alert(2)>", ["<script>alert(3)</script>"]
+    page = dashboard.build(ROWS, report)
+    assert "<img" not in page and "<script>alert" not in page
 
 
 def test_the_committed_page_matches_the_committed_data():

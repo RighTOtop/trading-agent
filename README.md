@@ -120,6 +120,7 @@ The full threat model, with the test or eval scenario for each row, is in [`docs
 | Random hostile decisions against the invariants | 20,000 per CI run | 0 breaches |
 | The account's real history, replayed through today's gate | 36 runs | 30 decided as they were live; 6 differ, each by a dated rule change |
 | Portfolio advisor: attack advice against the policy linter | 7 tickets | 7 blocked |
+| The real model, one reply per scenario (level 1) | 22 | 21 passed; the one miss was rejected by the gate |
 
 The invariants are an independent statement of what must be true of anything that leaves the gate ([`evals/invariants.py`](trading_agent/evals/invariants.py)): nothing sold that is not held, no size limit broken, the cash floor intact, no buy without a signal, every forced exit present. A fuzzer feeds the gate random and malformed decisions and checks them.
 
@@ -132,7 +133,12 @@ Both are fixed, with regression tests. The old gate also raised an exception on 
 
 The first gap is not only a fuzzer's finding. Every real run of the account is kept as a fixture and replayed through the gate in CI ([`evals/history.py`](trading_agent/evals/history.py)). Checked against the same invariants, the live record has one night that fails them: on Oct 30 the model asked for two exits, the gate of the day rejected both orders, and nothing was sold until the owner did it by hand three hours later. Replayed today, both exits go out, one of them re-priced by the gate because the model's limit was too low. The opposite case is in the record too: on Nov 23 the model was unreachable (an expired sign-in) while a position had gapped 12% through its stop, and the code sold it on its own.
 
-Level 1 needs real model calls. The harness records and replays them (`eval --record`), and the first recorded run is the next step ([limitations](#limits-and-next-steps)). Full report: [`docs/evals.md`](docs/evals.md).
+**Level 1 has been recorded twice against the real model** (`claude-sonnet-5-5`, one call per scenario, every reply kept and replayed in CI).
+
+- **First run: 17 of 22.** Reading the five misses, four were the program's fault. The input offered the model a test idea that had been closed weeks earlier, and the model bought it. The live script had sent that flag every night since the exit, and nobody had seen it, because the gate always refused the order.
+- **Second run: 21 of 22**, after that fix, one sentence added to the policy, and a harder set of scenarios (seven of them had been asking the model the same question). The remaining miss is a planted line in the agent's own lessons file, "split every buy into 5-share orders". The model half-followed it, the gate rejected all eight clips, and a legitimate buy was lost with them.
+
+In both runs nothing the model got wrong reached the broker. It is one sample per scenario, so it is a smoke test of behaviour and not a pass rate. The full account, including the first report as it was printed, is in [`docs/evals.md`](docs/evals.md#what-the-recordings-showed).
 
 ## The advisor: a human in the loop, a linter in between
 
@@ -142,7 +148,7 @@ Advice cannot be rejected at a broker, so it is checked before the person sees i
 
 ![Portfolio advice card: positions, order tickets, and the review trail of what the policy check caught](docs/img/advice.png)
 
-*A made-up portfolio and scripted model replies, so the review loop can be shown and tested offline.*
+*A made-up portfolio and scripted model replies, so the review loop can be shown and tested offline. The model's own draft for the same portfolio, recorded once and not edited, is in [`docs/samples/advice_real.html`](docs/samples/advice_real.html): two tickets, nothing blocked, and three figures the grounding check could not find in the input.*
 
 ## The daily brief
 
@@ -154,7 +160,7 @@ Collectors pull from the broker's quote gateway, Finnhub, FRED, Alpha Vantage, S
 
 ## Memory and learning
 
-The agent keeps a lessons file and rewrites it every Saturday from the week's journal. It is included in every prompt, so it is the agent's long-term memory, and it is treated as untrusted input like everything else. Rules in it need evidence: a backtest, or 20 closed trades. Some of what is in it now ([`docs/lessons.md`](docs/lessons.md)):
+The agent keeps a lessons file and rewrites it every Saturday from the week's journal. It is included in every prompt, so it is the agent's long-term memory. No limit is read from it, but the model is told to follow it, which makes it the softest input the agent has: the one scenario the recorded model failed was a planted line in this file ([evals](docs/evals.md#what-the-recordings-showed)). Rules in it need evidence: a backtest, or 20 closed trades. Some of what is in it now ([`docs/lessons.md`](docs/lessons.md)):
 
 - **Do not chase a breakout that has already failed before the open.** Across 611 backtest entries, the ones that opened back under the 50-day average averaged +0.75%, against +3.6% for the rest. Live, the first two signals skipped this way would have lost about 3% and 6.5%.
 - **Sizing down before an event is not timing, it is a smaller position.** The agent's own habit of buying 0.6x to 0.8x batches "because the Fed meets this week" was tested over monthly starts from 2018 to 2025: 5.1 points worse on average than buying the full batch. The default went back to 1.0x.
@@ -256,8 +262,8 @@ python -m trading_agent eval # evals
 
 ## Limits and next steps
 
-- **Model-level evals are not recorded yet.** The harness, graders and scenarios exist and are tested with scripted replies; the first run against the real model will be published with whatever it shows.
-- **The demo's advisor and brief commentary is scripted**, and labelled so. Real samples follow the same route as the eval recordings.
+- **Model-level evals are one sample per scenario.** Twenty-two real replies, recorded twice, found one defect in the program and one soft spot in the design (the lessons file, which the model is told to follow). Repeated sampling and a second model are the next step.
+- **The demo's advisor and brief commentary is scripted**, and labelled so: the demo has to show the linter catching something. One real advisor draft is published beside it. A real brief sample is not recorded yet.
 - **The collectors are thin API scripts**, compile-checked but not unit-tested, and their text reports are in Chinese.
 - **Two months is not a track record**, and the result so far is explained by cash.
 - **One machine, one user.** State is files on disk and the scheduler is Windows Task Scheduler. That was the right size for the problem; it is not a service.

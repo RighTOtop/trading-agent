@@ -1,10 +1,11 @@
 """The advisor: view arithmetic, the policy linter, the propose-lint-revise loop and the renderers."""
 import json
+from pathlib import Path
 
 import pytest
 
 from trading_agent import settings
-from trading_agent.advisor import render
+from trading_agent.advisor import quotes, render
 from trading_agent.advisor.advise import advise, build_prompt
 from trading_agent.advisor.policy import Policy, check_advice, lint
 from trading_agent.advisor.portfolio import build_view, demo_view, load_portfolio
@@ -252,3 +253,17 @@ def test_a_live_run_can_be_recorded_and_replayed(workspace, tmp_path, monkeypatc
     monkeypatch.setattr(claude_cli.subprocess, "run", no_model)
     cli.main(["advise", *files, "--replay-dir", str(tmp_path / "rec")])
     assert capsys.readouterr().out == live
+
+
+def test_the_published_real_sample_is_what_its_recording_renders():
+    """docs/samples/advice_real.html: the model's own draft for the made-up portfolio, recorded once and never edited."""
+    pf = load_portfolio(settings.fixture("advisor", "sample_portfolio.json"))
+    policy = Policy.from_dict(pf.get("policy"))
+    view = build_view(pf, quotes.from_file(settings.fixture("advisor", "quotes_2026-12-07.json")), policy.cash_target)
+    result = advise(view, ReplayBackend(settings.fixture("advisor", "recorded")), policy)
+    assert result.llm["extra"]["recorded_backend"] == "claude-cli" and result.llm["extra"]["isolation"]
+    assert result.rounds == 1 and not result.blocked and result.advice["tickets"]
+    assert {f.code for f in result.findings} == {"UNGROUNDED_NUMBER"}        # a real reply gives the grounding check work
+    page = Path(__file__).resolve().parents[1] / "docs" / "samples" / "advice_real.html"
+    assert page.read_text(encoding="utf-8") == render.to_html(view, result)
+
